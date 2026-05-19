@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cyjb3465jqfu"]
+
+[ext_resource type="Script" uid="uid://j4gfr1cxqnbq" path="res://scripts/enemy_critter.gd" id="1_4vlf2"]
+[ext_resource type="Texture2D" uid="uid://c0engafiqjrt" path="res://sprites/PlaceholderEnemyCritter.png" id="1_fysx6"]
+[ext_resource type="PackedScene" uid="uid://bhtrfmnp3u8u" path="res://assets/enemy_hp_bar.tscn" id="3_lta4m"]
+
+[node name="EnemyCritter" type="Node2D"]
+scale = Vector2(1.25, 1.25)
+script = ExtResource("1_4vlf2")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_fysx6")
+
+[node name="EnemyHPBar" parent="." instance=ExtResource("3_lta4m")]
+position = Vector2(-7, 35)
+scale = Vector2(0.5, 0.5)

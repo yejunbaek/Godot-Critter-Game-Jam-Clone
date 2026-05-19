@@ -1,0 +1,335 @@
+[gd_scene load_steps=24 format=3 uid="uid://byp658fhnnq0b"]
+
+[ext_resource type="Script" uid="uid://2bmwkstoq51u" path="res://Scripts/battle_scene.gd" id="1_ed262"]
+[ext_resource type="PackedScene" uid="uid://dmmobc6c4qu24" path="res://assets/party_critter.tscn" id="1_idkgt"]
+[ext_resource type="Script" uid="uid://dn6f8rkpcqb08" path="res://Scripts/EnemyBattle.gd" id="2_20f6w"]
+[ext_resource type="Texture2D" uid="uid://cketki2o78c14" path="res://Sprites/128Square.png" id="3_8qdv8"]
+[ext_resource type="Texture2D" uid="uid://c5o5wvd61grn6" path="res://Sprites/PlaceholderPointer.png" id="3_f856b"]
+[ext_resource type="PackedScene" uid="uid://bc01dvli3p51v" path="res://assets/hp_bar.tscn" id="3_rca61"]
+[ext_resource type="Script" uid="uid://s4jda6ctphyp" path="res://Scripts/attacker.gd" id="5_5gdnp"]
+[ext_resource type="Script" uid="uid://ckrccywkf8wq6" path="res://Scripts/tanker.gd" id="6_ys5i7"]
+[ext_resource type="Script" uid="uid://07jewmpo4nm4" path="res://Scripts/healer.gd" id="7_ys5i7"]
+[ext_resource type="Script" uid="uid://d13x2cagy0s3h" path="res://Scripts/battle_menu.gd" id="8_vol83"]
+[ext_resource type="Texture2D" uid="uid://dcgoxrubf6x80" path="res://icon.svg" id="8_w4764"]
+[ext_resource type="Script" uid="uid://cxwyqv65xo8dk" path="res://Scripts/fire_critter_ui.gd" id="9_f4ggb"]
+[ext_resource type="PackedScene" uid="uid://bhtrfmnp3u8u" path="res://assets/enemy_hp_bar.tscn" id="9_ms847"]
+[ext_resource type="Script" uid="uid://cy55d1qgw1isx" path="res://Scripts/grass_critter_ui.gd" id="10_wb0gu"]
+[ext_resource type="Script" uid="uid://jrttcgjqslhn" path="res://Scripts/water_critter_ui.gd" id="11_84vmf"]
+[ext_resource type="Script" uid="uid://osalcxy6pgjx" path="res://Scripts/skip_turn.gd" id="12_84vmf"]
+[ext_resource type="Script" uid="uid://c402yw2nj4hon" path="res://Scripts/moves_ui_button.gd" id="12_xdap8"]
+[ext_resource type="Script" uid="uid://i42woodeu4ah" path="res://Scripts/back_ui.gd" id="13_xdap8"]
+[ext_resource type="Script" uid="uid://cmdves7a4dp1r" path="res://Scripts/back_move_ui.gd" id="16_778cw"]
+[ext_resource type="Script" uid="uid://cngmaknctpbsg" path="res://Scripts/move_1.gd" id="16_tfvgr"]
+[ext_resource type="Script" uid="uid://blnr707xs3eux" path="res://Scripts/move_ui.gd" id="16_vol83"]
+[ext_resource type="Script" uid="uid://jgyt25605h3r" path="res://Scripts/back_enemy_ui.gd" id="17_vuvll"]
+[ext_resource type="Script" uid="uid://cjtsn0m7ea0vj" path="res://Scripts/enemy_select_ui.gd" id="18_kbww3"]
+
+[node name="BattleScene" type="Node2D"]
+script = ExtResource("1_ed262")
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.8, 0.8)
+metadata/_edit_lock_ = true
+
+[node name="Party" type="Node2D" parent="."]
+position = Vector2(-200, -151)
+
+[node name="FireCritter" parent="Party" instance=ExtResource("1_idkgt")]
+position = Vector2(0, -150)
+critterType = "Fire"
+hp = 25
+maxHP = 45
+defense = 10
+speed = 72
+
+[node name="GrassCritter" parent="Party" instance=ExtResource("1_idkgt")]
+critterType = "Grass"
+hp = 33
+maxHP = 55
+defense = 30
+speed = 55
+
+[node name="WaterCritter" parent="Party" instance=ExtResource("1_idkgt")]
+position = Vector2(0, 150)
+critterType = "Water"
+hp = 7
+maxHP = 50
+defense = 10
+speed = 68
+
+[node name="Pointer" type="Sprite2D" parent="Party"]
+visible = false
+position = Vector2(-100, -150)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_f856b")
+
+[node name="Enemies" type="Node2D" parent="."]
+position = Vector2(200, -170)
+script = ExtResource("2_20f6w")
+
+[node name="Pointer" type="Sprite2D" parent="Enemies"]
+visible = false
+position = Vector2(100, -131)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_f856b")
+flip_h = true
+
+[node name="Attacker" type="Node2D" parent="Enemies"]
+script = ExtResource("5_5gdnp")
+
+[node name="Tanker" type="Node2D" parent="Enemies"]
+script = ExtResource("6_ys5i7")
+
+[node name="Healer" type="Node2D" parent="Enemies"]
+script = ExtResource("7_ys5i7")
+
+[node name="Buffer" type="Node2D" parent="Enemies"]
+
+[node name="PartyHP" type="Node2D" parent="."]
+position = Vector2(-526, -244)
+
+[node name="FireHP" parent="PartyHP" instance=ExtResource("3_rca61")]
+position = Vector2(0, -100)
+scale = Vector2(1, 1)
+
+[node name="GrassHP" parent="PartyHP" instance=ExtResource("3_rca61")]
+scale = Vector2(1, 1)
+
+[node name="WaterHP" parent="PartyHP" instance=ExtResource("3_rca61")]
+position = Vector2(0, 100)
+scale = Vector2(1, 1)
+
+[node name="EnemyHP" type="Node2D" parent="."]
+position = Vector2(526, -244)
+
+[node name="EnemyHPBar" parent="EnemyHP" instance=ExtResource("9_ms847")]
+position = Vector2(0, -100)
+scale = Vector2(1, 1)
+
+[node name="EnemyHPBar2" parent="EnemyHP" instance=ExtResource("9_ms847")]
+scale = Vector2(1, 1)
+
+[node name="EnemyHPBar3" parent="EnemyHP" instance=ExtResource("9_ms847")]
+position = Vector2(0, 100)
+scale = Vector2(1, 1)
+
+[node name="BattleMenu" type="Node2D" parent="."]
+script = ExtResource("8_vol83")
+
+[node name="MenuBG" type="Sprite2D" parent="BattleMenu"]
+modulate = Color(0, 0, 0, 0.12549)
+position = Vector2(50, 268)
+scale = Vector2(14.1531, 3.06359)
+texture = ExtResource("3_8qdv8")
+metadata/_edit_lock_ = true
+
+[node name="PartyCritterUI" type="Node2D" parent="BattleMenu"]
+
+[node name="FireCritter" type="TextureButton" parent="BattleMenu/PartyCritterUI"]
+modulate = Color(1, 0.623529, 0.698039, 1)
+offset_left = -325.0
+offset_top = 200.0
+offset_right = -175.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("8_w4764")
+stretch_mode = 0
+script = ExtResource("9_f4ggb")
+
+[node name="GrassCritter" type="TextureButton" parent="BattleMenu/PartyCritterUI"]
+modulate = Color(0.635294, 1, 0.635294, 1)
+offset_left = -75.0
+offset_top = 200.0
+offset_right = 75.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("8_w4764")
+stretch_mode = 0
+script = ExtResource("10_wb0gu")
+
+[node name="WaterCritter" type="TextureButton" parent="BattleMenu/PartyCritterUI"]
+modulate = Color(0.666667, 0.627451, 1, 1)
+offset_left = 175.0
+offset_top = 200.0
+offset_right = 325.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("8_w4764")
+stretch_mode = 0
+script = ExtResource("11_84vmf")
+
+[node name="ActionUI" type="Node2D" parent="BattleMenu"]
+position = Vector2(0, 250)
+
+[node name="Moves" type="Button" parent="BattleMenu/ActionUI"]
+offset_left = -550.0
+offset_top = 200.0
+offset_right = -350.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "MOVES"
+script = ExtResource("12_xdap8")
+
+[node name="Items" type="Button" parent="BattleMenu/ActionUI"]
+offset_left = -250.0
+offset_top = 200.0
+offset_right = -50.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "ITEMS"
+
+[node name="Skip" type="Button" parent="BattleMenu/ActionUI"]
+offset_left = 50.0
+offset_top = 200.0
+offset_right = 250.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "SKIP"
+script = ExtResource("12_84vmf")
+
+[node name="Back" type="Button" parent="BattleMenu/ActionUI"]
+offset_left = 350.0
+offset_top = 200.0
+offset_right = 550.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("13_xdap8")
+
+[node name="MoveUI" type="Node2D" parent="BattleMenu"]
+position = Vector2(0, 250)
+script = ExtResource("16_vol83")
+
+[node name="Move1" type="Button" parent="BattleMenu/MoveUI"]
+offset_left = -550.0
+offset_top = 200.0
+offset_right = -400.0
+offset_bottom = 300.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("16_tfvgr")
+
+[node name="Move2" type="Button" parent="BattleMenu/MoveUI"]
+offset_left = -150.0
+offset_top = 200.0
+offset_bottom = 300.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("16_tfvgr")
+
+[node name="Move3" type="Button" parent="BattleMenu/MoveUI"]
+offset_left = -350.0
+offset_top = 262.0
+offset_right = -200.0
+offset_bottom = 362.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("16_tfvgr")
+
+[node name="Move4" type="Button" parent="BattleMenu/MoveUI"]
+offset_left = 50.0
+offset_top = 262.0
+offset_right = 200.0
+offset_bottom = 362.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("16_tfvgr")
+
+[node name="Back" type="Button" parent="BattleMenu/MoveUI"]
+offset_left = 350.0
+offset_top = 200.0
+offset_right = 550.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("16_778cw")
+
+[node name="EnemyCritterUI" type="Node2D" parent="BattleMenu"]
+position = Vector2(0, 250)
+
+[node name="Enemy1" type="TextureButton" parent="BattleMenu/EnemyCritterUI"]
+offset_left = -550.0
+offset_top = 200.0
+offset_right = -400.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("8_w4764")
+stretch_mode = 0
+script = ExtResource("18_kbww3")
+enemyNum = 1
+
+[node name="Enemy2" type="TextureButton" parent="BattleMenu/EnemyCritterUI"]
+offset_left = -250.0
+offset_top = 200.0
+offset_right = -100.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("8_w4764")
+stretch_mode = 0
+script = ExtResource("18_kbww3")
+enemyNum = 2
+
+[node name="Enemy3" type="TextureButton" parent="BattleMenu/EnemyCritterUI"]
+offset_left = 50.0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("8_w4764")
+stretch_mode = 0
+script = ExtResource("18_kbww3")
+enemyNum = 3
+
+[node name="Back" type="Button" parent="BattleMenu/EnemyCritterUI"]
+offset_left = 350.0
+offset_top = 200.0
+offset_right = 550.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("17_vuvll")
+
+[node name="Prompt" type="Label" parent="BattleMenu"]
+offset_left = -547.0
+offset_top = 82.0
+offset_right = 548.0
+offset_bottom = 137.0
+theme_override_font_sizes/font_size = 50
+text = "SELECT A CRITTER"
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="BattleMenu"]
+one_shot = true
+
+[connection signal="mouse_entered" from="BattleMenu/PartyCritterUI/FireCritter" to="BattleMenu/PartyCritterUI/FireCritter" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/PartyCritterUI/FireCritter" to="BattleMenu/PartyCritterUI/FireCritter" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/PartyCritterUI/GrassCritter" to="BattleMenu/PartyCritterUI/GrassCritter" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/PartyCritterUI/GrassCritter" to="BattleMenu/PartyCritterUI/GrassCritter" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/PartyCritterUI/WaterCritter" to="BattleMenu/PartyCritterUI/WaterCritter" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/PartyCritterUI/WaterCritter" to="BattleMenu/PartyCritterUI/WaterCritter" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ActionUI/Moves" to="BattleMenu/ActionUI/Moves" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ActionUI/Skip" to="BattleMenu/ActionUI/Skip" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ActionUI/Back" to="BattleMenu/ActionUI/Back" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/MoveUI/Move1" to="BattleMenu/MoveUI/Move1" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/MoveUI/Move2" to="BattleMenu/MoveUI/Move2" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/MoveUI/Move3" to="BattleMenu/MoveUI/Move3" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/MoveUI/Move4" to="BattleMenu/MoveUI/Move4" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/MoveUI/Back" to="BattleMenu/MoveUI/Back" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/EnemyCritterUI/Enemy1" to="BattleMenu/EnemyCritterUI/Enemy1" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/EnemyCritterUI/Enemy1" to="BattleMenu/EnemyCritterUI/Enemy1" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/EnemyCritterUI/Enemy2" to="BattleMenu/EnemyCritterUI/Enemy2" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/EnemyCritterUI/Enemy2" to="BattleMenu/EnemyCritterUI/Enemy2" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/EnemyCritterUI/Enemy3" to="BattleMenu/EnemyCritterUI/Enemy3" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/EnemyCritterUI/Enemy3" to="BattleMenu/EnemyCritterUI/Enemy3" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/EnemyCritterUI/Back" to="BattleMenu/EnemyCritterUI/Back" method="_on_pressed"]

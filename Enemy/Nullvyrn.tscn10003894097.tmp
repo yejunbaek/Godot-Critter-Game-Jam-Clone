@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dofhrxjdovf0j"]
+
+[ext_resource type="Texture2D" uid="uid://c0engafiqjrt" path="res://Sprites/PlaceholderEnemyCritter.png" id="1_axvw6"]
+[ext_resource type="Script" uid="uid://sadgusc8l517" path="res://Scripts/enemy/Nullvyrn.gd" id="1_hel2c"]
+
+[node name="Nullvyrn" type="Node2D" groups=["Boss"]]
+script = ExtResource("1_hel2c")
+
+[node name="PlaceholderEnemyCritter" type="Sprite2D" parent="."]
+texture = ExtResource("1_axvw6")

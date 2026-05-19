@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://buo24o23cwvqb"]
+
+[ext_resource type="Script" uid="uid://dn6f8rkpcqb08" path="res://Scripts/EnemyBattle.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://b5exa0mbewlcd" path="res://Enemy/Thornusk.tscn" id="1_jjgbg"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_bo1nx")
+
+[node name="Enemy" parent="." instance=ExtResource("1_jjgbg")]
+position = Vector2(-30, -23)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-32, -24)
+zoom = Vector2(2, 2)

@@ -1,0 +1,154 @@
+[gd_scene load_steps=18 format=3 uid="uid://bc01dvli3p51v"]
+
+[ext_resource type="Texture2D" uid="uid://cketki2o78c14" path="res://Sprites/128Square.png" id="1_byxtb"]
+[ext_resource type="Script" uid="uid://dwx4yduawf2vm" path="res://Scripts/hp_bar.gd" id="1_tnklw"]
+[ext_resource type="Texture2D" uid="uid://b6lyjqebe16by" path="res://Sprites/PlaceholderHeart.png" id="3_4u0og"]
+[ext_resource type="Texture2D" uid="uid://ca57573aybxk2" path="res://Sprites/CritterXPStar.png" id="4_tnklw"]
+[ext_resource type="PackedScene" uid="uid://b4c2bylh01iel" path="res://assets/effects/burn_effect.tscn" id="5_b2wtf"]
+[ext_resource type="PackedScene" uid="uid://58sav12ee1om" path="res://assets/effects/entangle_effect.tscn" id="6_a7tio"]
+[ext_resource type="PackedScene" uid="uid://dfd6dr3ay6kc" path="res://assets/effects/soak_effect.tscn" id="7_7qh4h"]
+[ext_resource type="PackedScene" uid="uid://c3d82gplw850m" path="res://assets/effects/attack_effect.tscn" id="8_l4o8d"]
+[ext_resource type="PackedScene" uid="uid://2hx0bdhgs36t" path="res://assets/effects/defense_effect.tscn" id="9_vmbml"]
+[ext_resource type="Shader" uid="uid://cbjknhdjubcpo" path="res://Scripts/Shader/colour_tint.gdshader" id="10_7qh4h"]
+[ext_resource type="Texture2D" uid="uid://cegbptex3umkx" path="res://Sprites/HP BAR.png" id="10_a7tio"]
+[ext_resource type="Texture2D" uid="uid://o45ogn4ay2fv" path="res://Sprites/icons/VINE.png" id="12_1hchf"]
+[ext_resource type="Texture2D" uid="uid://b047idrh7y3gi" path="res://Sprites/icons/WATERDROP.png" id="13_3ye4u"]
+[ext_resource type="Texture2D" uid="uid://c7frji07o50em" path="res://Sprites/icons/BURN.png" id="14_dwml2"]
+[ext_resource type="Texture2D" uid="uid://bkrg48ba0fm65" path="res://Sprites/CRITTER SELECT.png" id="15_3ye4u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4o8d"]
+shader = ExtResource("10_7qh4h")
+shader_parameter/colour = Color(0.303233, 0.303233, 0.303233, 1)
+shader_parameter/tint_factor = 0.5
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dwml2"]
+shader = ExtResource("10_7qh4h")
+shader_parameter/colour = Color(0, 0, 0, 1)
+shader_parameter/tint_factor = 0.449
+shader_parameter/fade = 1.0
+
+[node name="HPBar" type="Node2D"]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_tnklw")
+
+[node name="BarBG" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+z_index = 2
+position = Vector2(-112, 24.7999)
+scale = Vector2(1.8, -0.116666)
+texture = ExtResource("1_byxtb")
+offset = Vector2(64, 0)
+
+[node name="HPBar" type="Sprite2D" parent="."]
+z_index = 3
+position = Vector2(-112, 24.7999)
+scale = Vector2(1.8, -0.116666)
+texture = ExtResource("1_byxtb")
+offset = Vector2(64, 0)
+
+[node name="XPBarBG" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-112, 37.0666)
+scale = Vector2(1.8, 0.0999992)
+texture = ExtResource("1_byxtb")
+offset = Vector2(64, 0)
+
+[node name="XPBar" type="Sprite2D" parent="."]
+modulate = Color(0, 0.498039, 0.498039, 1)
+z_index = 1
+position = Vector2(-112, 37.0666)
+scale = Vector2(1e-05, 0.0999992)
+texture = ExtResource("1_byxtb")
+offset = Vector2(64, 0)
+
+[node name="HeartSprite" type="Sprite2D" parent="."]
+z_index = 4
+position = Vector2(-124, 20)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_4u0og")
+
+[node name="CritterXpStar" type="Sprite2D" parent="."]
+z_index = 4
+position = Vector2(-116, 37.3333)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_tnklw")
+
+[node name="HPText" type="Label" parent="."]
+offset_left = -30.6667
+offset_top = -21.3333
+offset_right = 159.333
+offset_bottom = 23.6667
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "000/000"
+horizontal_alignment = 2
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="LvlText" type="Label" parent="."]
+offset_left = -82.6667
+offset_top = -24.0
+offset_right = 107.334
+offset_bottom = 21.0
+theme_override_font_sizes/font_size = 32
+text = "Lv 00"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="burnEffect" parent="." instance=ExtResource("5_b2wtf")]
+position = Vector2(-134.667, 77.3333)
+scale = Vector2(0.5, 0.5)
+
+[node name="entangleEffect" parent="." instance=ExtResource("6_a7tio")]
+position = Vector2(-78.6667, 78.6667)
+scale = Vector2(0.5, 0.5)
+
+[node name="soakEffect" parent="." instance=ExtResource("7_7qh4h")]
+position = Vector2(-20, 77.3333)
+scale = Vector2(0.5, 0.5)
+
+[node name="attackEffect" parent="." instance=ExtResource("8_l4o8d")]
+position = Vector2(33.3333, 70.6667)
+scale = Vector2(0.5, 0.5)
+
+[node name="defenseEffect" parent="." instance=ExtResource("9_vmbml")]
+position = Vector2(77.3333, 70.6667)
+scale = Vector2(0.5, 0.5)
+
+[node name="HpBar" type="Sprite2D" parent="."]
+z_index = -1
+material = SubResource("ShaderMaterial_l4o8d")
+position = Vector2(27.3334, 64)
+scale = Vector2(3.73958, 3.64583)
+texture = ExtResource("10_a7tio")
+
+[node name="Vine" type="Sprite2D" parent="."]
+position = Vector2(224.667, -1.33334)
+scale = Vector2(0.626668, 0.626668)
+texture = ExtResource("12_1hchf")
+
+[node name="Waterdrop" type="Sprite2D" parent="."]
+position = Vector2(224.667, 1.33333)
+scale = Vector2(0.626668, 0.626668)
+texture = ExtResource("13_3ye4u")
+
+[node name="Burn" type="Sprite2D" parent="."]
+position = Vector2(224.667, -5.24521e-06)
+scale = Vector2(0.626668, 0.626668)
+texture = ExtResource("14_dwml2")
+
+[node name="CritterSelect" type="Sprite2D" parent="."]
+z_index = -1
+material = SubResource("ShaderMaterial_dwml2")
+position = Vector2(224.667, -4.76837e-06)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("15_3ye4u")
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 199.333
+offset_top = -44.0
+offset_right = 253.333
+offset_bottom = -21.0
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true

@@ -1,0 +1,3066 @@
+[gd_scene load_steps=102 format=3 uid="uid://bky3jw4tv75ug"]
+
+[ext_resource type="Script" uid="uid://dcp022p3kbhnr" path="res://Scripts/tutorial.gd" id="1_5hb4g"]
+[ext_resource type="Script" uid="uid://plwqfwk52rkq" path="res://Scripts/camera.gd" id="2_m4j6x"]
+[ext_resource type="Script" uid="uid://bjsp5hf3dk0" path="res://Scripts/inventory.gd" id="3_l4tcc"]
+[ext_resource type="Texture2D" uid="uid://c5o5wvd61grn6" path="res://Sprites/PlaceholderPointer.png" id="4_hiip6"]
+[ext_resource type="PackedScene" uid="uid://cbhhiij61u3xa" path="res://party critters/party_crab.tscn" id="5_xlct6"]
+[ext_resource type="PackedScene" uid="uid://dtbdvb8u8tae7" path="res://party critters/party_fox.tscn" id="6_w3ocs"]
+[ext_resource type="PackedScene" uid="uid://b5t7cw6b7bv07" path="res://party critters/party_fish.tscn" id="7_udn4x"]
+[ext_resource type="Script" uid="uid://bc3rj8qp31bfb" path="res://Scripts/EnemyBattleTutorial.gd" id="8_bmrfs"]
+[ext_resource type="Script" uid="uid://s4jda6ctphyp" path="res://Scripts/attacker.gd" id="9_ntxlb"]
+[ext_resource type="Script" uid="uid://ckrccywkf8wq6" path="res://Scripts/tanker.gd" id="10_ldnol"]
+[ext_resource type="Script" uid="uid://07jewmpo4nm4" path="res://Scripts/healer.gd" id="11_w1js8"]
+[ext_resource type="Script" uid="uid://dkr3oxbd65fn" path="res://Scripts/boss.gd" id="12_pmli3"]
+[ext_resource type="PackedScene" uid="uid://bc01dvli3p51v" path="res://assets/hp_bar.tscn" id="13_wfdcw"]
+[ext_resource type="PackedScene" uid="uid://bhtrfmnp3u8u" path="res://assets/enemy_hp_bar.tscn" id="14_5eib8"]
+[ext_resource type="Texture2D" uid="uid://dpdctf0f7si20" path="res://Sprites/TEXT BOX.png" id="15_ma0ss"]
+[ext_resource type="Texture2D" uid="uid://cketki2o78c14" path="res://Sprites/128Square.png" id="15_ofo01"]
+[ext_resource type="Script" uid="uid://chjfb2bdpv7ry" path="res://Scripts/tutorialUIText.gd" id="16_5hb4g"]
+[ext_resource type="Script" uid="uid://cxwyqv65xo8dk" path="res://Scripts/fire_critter_ui.gd" id="18_ma0ss"]
+[ext_resource type="Script" uid="uid://c0d74hn1qetdo" path="res://Scenes/tutorial_battle_menu.gd" id="18_w1js8"]
+[ext_resource type="Script" uid="uid://cy55d1qgw1isx" path="res://Scripts/grass_critter_ui.gd" id="19_j8v3e"]
+[ext_resource type="Script" uid="uid://c402yw2nj4hon" path="res://Scripts/moves_ui_button.gd" id="21_w5prs"]
+[ext_resource type="Script" uid="uid://bmg6gmloif6vh" path="res://Scenes/items_ui.gd" id="22_yaauq"]
+[ext_resource type="Script" uid="uid://osalcxy6pgjx" path="res://Scenes/skip_turn.gd" id="23_ldnol"]
+[ext_resource type="Script" uid="uid://i42woodeu4ah" path="res://Scripts/back_ui.gd" id="24_b464c"]
+[ext_resource type="Script" uid="uid://blnr707xs3eux" path="res://Scripts/move_ui.gd" id="25_hpmw0"]
+[ext_resource type="Texture2D" uid="uid://0xhtwhs3e2lu" path="res://Sprites/icons/SWORD BROKEN (1).png" id="25_j8v3e"]
+[ext_resource type="Script" uid="uid://cngmaknctpbsg" path="res://Scripts/move_1.gd" id="26_arqee"]
+[ext_resource type="Texture2D" uid="uid://mkc3n7n5wx74" path="res://Sprites/icons/SHIELD BROKEN (1).png" id="26_bmrfs"]
+[ext_resource type="Texture2D" uid="uid://bkrg48ba0fm65" path="res://Sprites/CRITTER SELECT.png" id="26_ma0ss"]
+[ext_resource type="Script" uid="uid://xmegl0ekeox3" path="res://Scripts/enemy_select_ui_tutorial.gd" id="27_udn4x"]
+[ext_resource type="Script" uid="uid://0mewppa0t4h4" path="res://Scenes/move_desc.gd" id="27_x0eg5"]
+[ext_resource type="Script" uid="uid://cmdves7a4dp1r" path="res://Scripts/back_move_ui.gd" id="28_4xnxd"]
+[ext_resource type="Script" uid="uid://bn7i6gkooi2ps" path="res://Scenes/consumable_item_ui.gd" id="29_5btkv"]
+[ext_resource type="Script" uid="uid://jrttcgjqslhn" path="res://Scripts/water_critter_ui.gd" id="29_j8v3e"]
+[ext_resource type="Script" uid="uid://cqse01l48rgpw" path="res://Scenes/item_ui_button.gd" id="30_6bnrt"]
+[ext_resource type="Script" uid="uid://jgyt25605h3r" path="res://Scripts/back_enemy_ui.gd" id="32_cl78f"]
+[ext_resource type="Script" uid="uid://1586o50vfcn2" path="res://Scenes/party_critter_move_ui.gd" id="33_0isi5"]
+[ext_resource type="Script" uid="uid://cgs3bd6fduwtb" path="res://Scenes/wave_intermission_ui.gd" id="35_kb4kb"]
+[ext_resource type="Script" uid="uid://by64qcgi4hceb" path="res://Scenes/gold_text.gd" id="36_50hwy"]
+[ext_resource type="Script" uid="uid://mfjvje1ntghs" path="res://Scenes/armour_button_shop.gd" id="37_t2x43"]
+[ext_resource type="Script" uid="uid://bspfvppyi5ivk" path="res://Scenes/item_button_shop.gd" id="38_0gm25"]
+[ext_resource type="Texture2D" uid="uid://cbqagwlb0g4kd" path="res://Sprites/icons/EXP PILL.png" id="39_bmrfs"]
+[ext_resource type="Script" uid="uid://dwoh1rae2olm1" path="res://Scenes/move_button_shop.gd" id="39_ol5mg"]
+[ext_resource type="Script" uid="uid://cklm33eynnhgu" path="res://Scenes/purchase_button.gd" id="40_rme4q"]
+[ext_resource type="Script" uid="uid://cee6wu26wql55" path="res://Scenes/move_ui_shop.gd" id="41_vjwmx"]
+[ext_resource type="Texture2D" uid="uid://cflbq7xr3jp3b" path="res://Sprites/icons/POTION.png" id="41_w5prs"]
+[ext_resource type="Script" uid="uid://cw1bjge2xxond" path="res://Scenes/move_shop_button.gd" id="42_x1j8j"]
+[ext_resource type="Texture2D" uid="uid://dpt5k4ij7u4be" path="res://Sprites/icons/RESURRECT.png" id="42_yaauq"]
+[ext_resource type="Script" uid="uid://bxr4tvme6uoia" path="res://Scenes/reroll_button.gd" id="43_kdu66"]
+[ext_resource type="Script" uid="uid://jv8vrypuojnd" path="res://Scenes/select_replace_move_button.gd" id="44_ivg13"]
+[ext_resource type="Script" uid="uid://cqdesvwdl3tni" path="res://Scenes/move_desc_shop.gd" id="45_143gf"]
+[ext_resource type="Script" uid="uid://fosv5ae855gg" path="res://Scenes/item_ui_buttonTutorial.gd" id="45_w5prs"]
+[ext_resource type="Script" uid="uid://bjow35nooav03" path="res://Scenes/replace_move_ui.gd" id="46_8a5mj"]
+[ext_resource type="Script" uid="uid://dii8uyi7o00ul" path="res://Scripts/party_critter_select_button.gd" id="46_b464c"]
+[ext_resource type="Script" uid="uid://bn7k6mporici7" path="res://Scenes/move_desc_replace.gd" id="47_0nqp4"]
+[ext_resource type="Script" uid="uid://bebr0xq78php6" path="res://Scenes/back_button_replace_move.gd" id="48_oxh2d"]
+[ext_resource type="Script" uid="uid://jugng4dmbmb6" path="res://Scenes/move_1_replace.gd" id="49_8dxbk"]
+[ext_resource type="Script" uid="uid://eelqs0vevrup" path="res://Scenes/confirm_move_desc.gd" id="50_dc3wp"]
+[ext_resource type="Script" uid="uid://bvo0jv0dxl3r8" path="res://Scenes/yes_move_buy_button.gd" id="51_0at3w"]
+[ext_resource type="Texture2D" uid="uid://dr6o8lx1u5o5f" path="res://Sprites/STORE.png" id="51_hpmw0"]
+[ext_resource type="Script" uid="uid://hiwyq4dcktqf" path="res://Scenes/no_move_buy_button.gd" id="52_257wk"]
+[ext_resource type="Script" uid="uid://dlh77htpbrhw2" path="res://Scenes/back_intermission_button.gd" id="53_8cqir"]
+[ext_resource type="Script" uid="uid://b1x42m4ty1y8t" path="res://Scenes/select_items_ui.gd" id="54_vcybo"]
+[ext_resource type="Script" uid="uid://damlxo0b63aun" path="res://Scenes/use_armour_button.gd" id="55_ipe8w"]
+[ext_resource type="Script" uid="uid://bc5ssab7lyry3" path="res://Scenes/use_item_ui.gd" id="56_e5aaq"]
+[ext_resource type="Script" uid="uid://cqkgxsjfyxitp" path="res://Scenes/back_button.gd" id="57_fmbdk"]
+[ext_resource type="Script" uid="uid://bt7h0vq5uwshn" path="res://Scenes/critter_use_item_button.gd" id="58_u6qh2"]
+[ext_resource type="Texture2D" uid="uid://dcgoxrubf6x80" path="res://icon.svg" id="59_asqmw"]
+[ext_resource type="Script" uid="uid://djpr7xb6lyy3j" path="res://Scenes/main_intermission_menu.gd" id="60_es7xy"]
+[ext_resource type="Script" uid="uid://cfsqpii0knyps" path="res://Scenes/shop_button.gd" id="61_7c0vn"]
+[ext_resource type="Script" uid="uid://bn5xnp4g7cmjg" path="res://Scenes/items_button_intermission.gd" id="62_qdqys"]
+[ext_resource type="Script" uid="uid://cbatdwfahlc37" path="res://Scenes/inspect_intermission_ui.gd" id="63_fbwgh"]
+[ext_resource type="Script" uid="uid://dnjspdbrt7bfh" path="res://Scripts/party_moves.gd" id="65_l6ifc"]
+[ext_resource type="Script" uid="uid://ckrfrxveh5vjx" path="res://Scripts/tutorialText.gd" id="66_m4j6x"]
+[ext_resource type="Shader" uid="uid://cbjknhdjubcpo" path="res://Scripts/Shader/colour_tint.gdshader" id="67_l4tcc"]
+[ext_resource type="Texture2D" uid="uid://c7frji07o50em" path="res://Sprites/icons/BURN.png" id="68_favtw"]
+[ext_resource type="Texture2D" uid="uid://b047idrh7y3gi" path="res://Sprites/icons/WATERDROP.png" id="69_ntxlb"]
+[ext_resource type="Texture2D" uid="uid://o45ogn4ay2fv" path="res://Sprites/icons/VINE.png" id="70_ldnol"]
+[ext_resource type="PackedScene" uid="uid://c3sp7aj2j831g" path="res://assets/action_command_sprite.tscn" id="71_udn4x"]
+[ext_resource type="Texture2D" uid="uid://d4igju8bo1upq" path="res://Sprites/icons/SWORD.png" id="71_w1js8"]
+[ext_resource type="Texture2D" uid="uid://u8wqbll0ricx" path="res://Sprites/icons/SHIELD.png" id="72_pmli3"]
+[ext_resource type="Script" uid="uid://l1nig6vx0vci" path="res://Scenes/enemy_info_ui.gd" id="73_w1js8"]
+[ext_resource type="Script" uid="uid://dt4b27oody3xf" path="res://Scenes/move_1_enemy_index.gd" id="74_pmli3"]
+[ext_resource type="Script" uid="uid://cl60tji7wg1nt" path="res://Scenes/move_desc_enemy_index.gd" id="75_wfdcw"]
+[ext_resource type="Script" uid="uid://bnk2byxjjd2eb" path="res://Scenes/next_wave_buttonTutorial.gd" id="84_yaauq"]
+[ext_resource type="PackedScene" uid="uid://b8546xyhvlvfs" path="res://Scenes/battle_background.tscn" id="86_yaauq"]
+[ext_resource type="Texture2D" uid="uid://b2yrmhjd0ob6k" path="res://Sprites/ATTACK.png" id="87_hpmw0"]
+[ext_resource type="Texture2D" uid="uid://b2oj1psmdcdmj" path="res://Sprites/SUPPORT.png" id="88_arqee"]
+[ext_resource type="Texture2D" uid="uid://fcnpv5kcopak" path="res://Sprites/DEFENSE.png" id="89_x0eg5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4tcc"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 1.0
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hiip6"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(0, 0, 0, 1)
+shader_parameter/tint_factor = 0.643
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bmrfs"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 0.5
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w5prs"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 0.5
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yaauq"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 0.5
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cksnm"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 0.5
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b464c"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 0.5
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_favtw"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 1.0
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w3ocs"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 1.0
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_udn4x"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 1.0
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ntxlb"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 1.0
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hpmw0"]
+shader = ExtResource("67_l4tcc")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 1.0
+shader_parameter/fade = 1.0
+
+[node name="tutorial" type="Node2D"]
+script = ExtResource("1_5hb4g")
+metadata/_edit_lock_ = true
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(0.8, 0.8)
+script = ExtResource("2_m4j6x")
+metadata/_edit_lock_ = true
+
+[node name="Party" type="Node2D" parent="."]
+position = Vector2(-200, -150)
+script = ExtResource("3_l4tcc")
+
+[node name="Pointer" type="Sprite2D" parent="Party"]
+visible = false
+position = Vector2(-100, -150)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="GrassCritter" parent="Party" groups=["Grass"] instance=ExtResource("5_xlct6")]
+critterName = "Grass Critter"
+critterType = "Grass"
+max_exp = 10
+base_hp = 100
+hp = 100
+maxHP = 100
+base_attack = 10000000
+attack = 100
+base_defense = 100
+defense = 100
+
+[node name="FireCritter" parent="Party" groups=["Fire"] instance=ExtResource("6_w3ocs")]
+position = Vector2(0, -150)
+critterName = "Fire Critter"
+critterType = "Fire"
+level = 2
+max_exp = 10
+base_hp = 100
+hp = 100
+maxHP = 100
+base_attack = 10000000
+attack = 100
+base_defense = 100
+defense = 100
+
+[node name="WaterCritter" parent="Party" groups=["Water"] instance=ExtResource("7_udn4x")]
+position = Vector2(0, 150)
+critterName = "Water Critter"
+critterType = "Water"
+level = 3
+max_exp = 10
+base_hp = 60
+hp = 100
+maxHP = 100
+base_attack = 10000000
+attack = 100
+base_defense = 100
+defense = 100
+
+[node name="Enemies" type="Node2D" parent="."]
+position = Vector2(200, -150)
+script = ExtResource("8_bmrfs")
+
+[node name="Pointer" type="Sprite2D" parent="Enemies"]
+visible = false
+position = Vector2(100, -131)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Attacker" type="Node2D" parent="Enemies"]
+script = ExtResource("9_ntxlb")
+
+[node name="Tanker" type="Node2D" parent="Enemies"]
+script = ExtResource("10_ldnol")
+
+[node name="Healer" type="Node2D" parent="Enemies"]
+script = ExtResource("11_w1js8")
+
+[node name="Boss" type="Node2D" parent="Enemies"]
+script = ExtResource("12_pmli3")
+
+[node name="Timer" type="Timer" parent="Enemies"]
+wait_time = 0.5
+
+[node name="PartyHP" type="Node2D" parent="."]
+position = Vector2(-500, -200)
+
+[node name="FireHP" parent="PartyHP" instance=ExtResource("13_wfdcw")]
+position = Vector2(0, -125)
+scale = Vector2(1, 1)
+
+[node name="GrassHP" parent="PartyHP" instance=ExtResource("13_wfdcw")]
+position = Vector2(0, 25)
+scale = Vector2(1, 1)
+
+[node name="WaterHP" parent="PartyHP" instance=ExtResource("13_wfdcw")]
+position = Vector2(0, 175)
+scale = Vector2(1, 1)
+
+[node name="EnemyHP" type="Node2D" parent="."]
+position = Vector2(500, -200)
+
+[node name="EnemyHPBar" parent="EnemyHP" instance=ExtResource("14_5eib8")]
+position = Vector2(0, -125)
+scale = Vector2(1, 1)
+isInfoBar = false
+
+[node name="EnemyHPBar2" parent="EnemyHP" instance=ExtResource("14_5eib8")]
+position = Vector2(0, 25)
+scale = Vector2(1, 1)
+isInfoBar = false
+
+[node name="EnemyHPBar3" parent="EnemyHP" instance=ExtResource("14_5eib8")]
+position = Vector2(0, 175)
+scale = Vector2(1, 1)
+isInfoBar = false
+
+[node name="TutorialText" type="Node2D" parent="."]
+z_index = 10
+position = Vector2(0, 600)
+
+[node name="BG" type="Sprite2D" parent="TutorialText"]
+z_index = 2
+position = Vector2(0, 30)
+scale = Vector2(10, 6.54688)
+texture = ExtResource("15_ma0ss")
+
+[node name="DescText" type="Label" parent="TutorialText"]
+z_index = 3
+offset_left = -547.0
+offset_top = -112.0
+offset_right = 548.0
+offset_bottom = 177.0
+theme_override_font_sizes/font_size = 50
+text = "This is a test sentence for font size and seeing how big it should be to support longer sentences."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("66_m4j6x")
+
+[node name="Timer" type="Timer" parent="TutorialText/DescText"]
+wait_time = 0.01
+one_shot = true
+
+[node name="UIText" type="Node2D" parent="."]
+z_index = 10
+position = Vector2(0, 600)
+
+[node name="BG" type="Sprite2D" parent="UIText"]
+z_index = 2
+position = Vector2(0, 30)
+scale = Vector2(10, 6.39844)
+texture = ExtResource("15_ma0ss")
+
+[node name="DescText" type="Label" parent="UIText"]
+z_index = 10
+offset_left = -546.0
+offset_top = -109.0
+offset_right = 546.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 50
+text = "This is a test sentence for font size and seeing how big it should be to support longer sentences."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("16_5hb4g")
+
+[node name="Timer" type="Timer" parent="UIText/DescText"]
+wait_time = 0.01
+one_shot = true
+
+[node name="bossTimer" type="Timer" parent="."]
+
+[node name="Pointer" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-100, -294)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer2" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-100, -144)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer3" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-100, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer4" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(95, -294)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer5" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(95, -144)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer6" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(95, 6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="BlackBG" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+material = SubResource("ShaderMaterial_hiip6")
+position = Vector2(-27.9999, 59)
+scale = Vector2(11.9371, 15.4085)
+texture = ExtResource("15_ofo01")
+
+[node name="HPpointer" type="Node2D" parent="."]
+visible = false
+
+[node name="Pointer7" type="Sprite2D" parent="HPpointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(295, -331)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer8" type="Sprite2D" parent="HPpointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(295, -182)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer9" type="Sprite2D" parent="HPpointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(295, -33)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer10" type="Sprite2D" parent="HPpointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-296, -321)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer11" type="Sprite2D" parent="HPpointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-296, -174)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer12" type="Sprite2D" parent="HPpointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-296, -22)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Exp Pointer" type="Node2D" parent="."]
+visible = false
+
+[node name="Pointer10" type="Sprite2D" parent="Exp Pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-345, -288)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer11" type="Sprite2D" parent="Exp Pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-345, -137)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer12" type="Sprite2D" parent="Exp Pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-344, 12)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Level pointer" type="Node2D" parent="."]
+visible = false
+
+[node name="Pointer10" type="Sprite2D" parent="Level pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-546, -236)
+rotation = 1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer11" type="Sprite2D" parent="Level pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-546, -383)
+rotation = 1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer12" type="Sprite2D" parent="Level pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-546, -84)
+rotation = 1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer13" type="Sprite2D" parent="Level pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(570, -236)
+rotation = 1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer14" type="Sprite2D" parent="Level pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(570, -383)
+rotation = 1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer15" type="Sprite2D" parent="Level pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(570, -84)
+rotation = 1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+
+[node name="effect pointer" type="Node2D" parent="."]
+visible = false
+z_index = 50
+
+[node name="Pointer15" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-624, -219)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer16" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-571, -220)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer17" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-517, -219)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer18" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-462, -220)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer19" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-419, -218)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer20" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-624, -72.4999)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer21" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-571, -73.4998)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer22" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-517, -72.4998)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer23" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-462, -73.4999)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer24" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-419, -71.4998)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer25" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-624, 79.5001)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer26" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-571, 78.5002)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer27" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-517, 79.5002)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer28" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-462, 78.5001)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer29" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-419, 80.5001)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer30" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(390, -218)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer31" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(459, -218)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer32" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(524, -220)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer33" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(582, -222)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer34" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(636, -221)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer35" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(390, -67.4998)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer36" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(459, -67.4998)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer37" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(524, -69.4998)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer38" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(582, -71.4999)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer39" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(636, -70.4998)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer40" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(390, 80.5002)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer41" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(459, 80.5001)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer42" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(524, 78.5001)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer43" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(582, 76.5001)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="Pointer44" type="Sprite2D" parent="effect pointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(636, 77.5001)
+rotation = 4.71238
+scale = Vector2(0.195313, 0.195313)
+texture = ExtResource("4_hiip6")
+
+[node name="effects" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(0, -108)
+scale = Vector2(2.32, 2.32)
+
+[node name="Burn" type="Sprite2D" parent="effects"]
+z_index = 1
+position = Vector2(100, -50)
+texture = ExtResource("68_favtw")
+
+[node name="Burn2" type="Sprite2D" parent="effects"]
+z_index = 1
+material = SubResource("ShaderMaterial_bmrfs")
+position = Vector2(100, -50)
+texture = ExtResource("68_favtw")
+
+[node name="Waterdrop" type="Sprite2D" parent="effects"]
+z_index = 1
+position = Vector2(0, -50)
+texture = ExtResource("69_ntxlb")
+
+[node name="Waterdrop2" type="Sprite2D" parent="effects"]
+z_index = 1
+material = SubResource("ShaderMaterial_w5prs")
+position = Vector2(0, -50)
+texture = ExtResource("69_ntxlb")
+
+[node name="Vine" type="Sprite2D" parent="effects"]
+z_index = 1
+position = Vector2(-100, -50)
+texture = ExtResource("70_ldnol")
+
+[node name="Vine2" type="Sprite2D" parent="effects"]
+z_index = 1
+material = SubResource("ShaderMaterial_yaauq")
+position = Vector2(-100, -50)
+texture = ExtResource("70_ldnol")
+
+[node name="Sword" type="Sprite2D" parent="effects"]
+z_index = 1
+position = Vector2(50, 0)
+rotation = 0.610865
+texture = ExtResource("71_w1js8")
+
+[node name="Sword3" type="Sprite2D" parent="effects"]
+z_index = 1
+material = SubResource("ShaderMaterial_cksnm")
+position = Vector2(50, 0)
+rotation = 0.610865
+texture = ExtResource("71_w1js8")
+
+[node name="Shield" type="Sprite2D" parent="effects"]
+z_index = 1
+position = Vector2(-50, 0)
+texture = ExtResource("72_pmli3")
+
+[node name="Shield2" type="Sprite2D" parent="effects"]
+z_index = 1
+material = SubResource("ShaderMaterial_b464c")
+position = Vector2(-50, 0)
+texture = ExtResource("72_pmli3")
+
+[node name="SwordBroken" type="Sprite2D" parent="effects"]
+position = Vector2(50, 0)
+rotation = 0.610865
+texture = ExtResource("25_j8v3e")
+
+[node name="ShieldBroken" type="Sprite2D" parent="effects"]
+position = Vector2(-50, 0)
+texture = ExtResource("26_bmrfs")
+
+[node name="FirePointer" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_favtw")
+position = Vector2(-254, 156)
+rotation = -1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="MovesPointer" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_w3ocs")
+position = Vector2(-449, 156)
+rotation = -1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Bite Pointer" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_udn4x")
+position = Vector2(-475, 125)
+rotation = -1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="EnemyPointer" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_ntxlb")
+position = Vector2(-478, 146)
+rotation = -1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="actionCommandSprite" parent="." instance=ExtResource("71_udn4x")]
+position = Vector2(0, 251)
+
+[node name="BattleMenu" type="Node2D" parent="."]
+script = ExtResource("18_w1js8")
+
+[node name="MenuBG" type="Sprite2D" parent="BattleMenu"]
+visible = false
+modulate = Color(0, 0, 0, 0.12549)
+position = Vector2(50, 268)
+scale = Vector2(14.1531, 3.06359)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="PartyCritterUI" type="Node2D" parent="BattleMenu"]
+position = Vector2(0, 250)
+
+[node name="FireCritter" type="TextureButton" parent="BattleMenu/PartyCritterUI"]
+offset_left = -325.0
+offset_top = 200.0
+offset_right = -175.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("26_ma0ss")
+stretch_mode = 0
+script = ExtResource("18_ma0ss")
+
+[node name="GrassCritter" type="TextureButton" parent="BattleMenu/PartyCritterUI"]
+offset_left = -75.0
+offset_top = 200.0
+offset_right = 75.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("26_ma0ss")
+stretch_mode = 0
+script = ExtResource("19_j8v3e")
+
+[node name="WaterCritter" type="TextureButton" parent="BattleMenu/PartyCritterUI"]
+offset_left = 175.0
+offset_top = 200.0
+offset_right = 325.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("26_ma0ss")
+stretch_mode = 0
+script = ExtResource("29_j8v3e")
+
+[node name="ActionUI" type="Node2D" parent="BattleMenu"]
+position = Vector2(0, 250)
+
+[node name="Moves" type="Button" parent="BattleMenu/ActionUI"]
+offset_left = -550.0
+offset_top = 200.0
+offset_right = -350.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "MOVES"
+script = ExtResource("21_w5prs")
+
+[node name="Items" type="Button" parent="BattleMenu/ActionUI"]
+offset_left = -250.0
+offset_top = 200.0
+offset_right = -50.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "ITEMS"
+script = ExtResource("22_yaauq")
+
+[node name="Skip" type="Button" parent="BattleMenu/ActionUI"]
+offset_left = 50.0
+offset_top = 200.0
+offset_right = 250.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "SKIP"
+script = ExtResource("23_ldnol")
+
+[node name="Back" type="Button" parent="BattleMenu/ActionUI"]
+offset_left = 350.0
+offset_top = 200.0
+offset_right = 550.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("24_b464c")
+metadata/_edit_use_anchors_ = true
+
+[node name="MoveUI" type="Node2D" parent="BattleMenu"]
+position = Vector2(0, 250)
+script = ExtResource("25_hpmw0")
+
+[node name="Move1" type="Button" parent="BattleMenu/MoveUI"]
+offset_left = -550.0
+offset_top = 165.0
+offset_right = -400.0
+offset_bottom = 265.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "BACK"
+autowrap_mode = 2
+script = ExtResource("26_arqee")
+
+[node name="Move2" type="Button" parent="BattleMenu/MoveUI"]
+offset_left = -350.0
+offset_top = 165.0
+offset_right = -200.0
+offset_bottom = 265.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "BACK"
+autowrap_mode = 2
+script = ExtResource("26_arqee")
+
+[node name="Move3" type="Button" parent="BattleMenu/MoveUI"]
+offset_left = -550.0
+offset_top = 285.0
+offset_right = -400.0
+offset_bottom = 385.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "BACK"
+autowrap_mode = 2
+script = ExtResource("26_arqee")
+
+[node name="Move4" type="Button" parent="BattleMenu/MoveUI"]
+offset_left = -350.0
+offset_top = 285.0
+offset_right = -200.0
+offset_bottom = 385.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "BACK"
+autowrap_mode = 2
+script = ExtResource("26_arqee")
+
+[node name="MoveDesc" type="Node2D" parent="BattleMenu/MoveUI"]
+position = Vector2(75, 275)
+script = ExtResource("27_x0eg5")
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/MoveUI/MoveDesc"]
+scale = Vector2(3, 1.5)
+texture = ExtResource("15_ofo01")
+
+[node name="DescBG" type="Sprite2D" parent="BattleMenu/MoveUI/MoveDesc"]
+modulate = Color(0.726732, 0.726732, 0.726732, 1)
+position = Vector2(0, 25)
+scale = Vector2(2.5, 1)
+texture = ExtResource("15_ofo01")
+
+[node name="MoveNameText" type="Label" parent="BattleMenu/MoveUI/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -192.0
+offset_top = -96.0
+offset_right = 192.0
+offset_bottom = -39.0
+theme_override_font_sizes/font_size = 32
+text = "MOVE NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="MoveDescText" type="Label" parent="BattleMenu/MoveUI/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -1.0
+offset_right = 160.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 20
+text = "Description for the move that will be used asdf asdf asdf asdf asdf"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="PowerText" type="Label" parent="BattleMenu/MoveUI/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -39.0
+offset_right = 160.0
+offset_bottom = -11.0
+theme_override_font_sizes/font_size = 25
+text = "Power: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="BattleMenu/MoveUI"]
+offset_left = 350.0
+offset_top = 200.0
+offset_right = 550.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("28_4xnxd")
+
+[node name="ItemUI" type="Node2D" parent="BattleMenu"]
+position = Vector2(0, 250)
+script = ExtResource("29_5btkv")
+
+[node name="XP" type="TextureButton" parent="BattleMenu/ItemUI" groups=["UINode"]]
+offset_left = -550.0
+offset_top = 200.0
+offset_right = -400.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("39_bmrfs")
+stretch_mode = 0
+script = ExtResource("30_6bnrt")
+itemNum = 4
+backTypeNum = 2
+
+[node name="InvText" type="Label" parent="BattleMenu/ItemUI/XP"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 150.0
+theme_override_font_sizes/font_size = 75
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Heal" type="TextureButton" parent="BattleMenu/ItemUI" groups=["UINode"]]
+z_index = 1
+offset_left = -250.0
+offset_top = 200.0
+offset_right = -100.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("41_w5prs")
+stretch_mode = 0
+script = ExtResource("45_w5prs")
+
+[node name="InvText" type="Label" parent="BattleMenu/ItemUI/Heal"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 150.0
+theme_override_font_sizes/font_size = 75
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Revive" type="TextureButton" parent="BattleMenu/ItemUI" groups=["UINode"]]
+offset_left = 50.0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("42_yaauq")
+stretch_mode = 0
+script = ExtResource("30_6bnrt")
+itemNum = 6
+backTypeNum = 2
+
+[node name="InvText" type="Label" parent="BattleMenu/ItemUI/Revive"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 150.0
+theme_override_font_sizes/font_size = 75
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="BattleMenu/ItemUI"]
+offset_left = 350.0
+offset_top = 200.0
+offset_right = 550.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("28_4xnxd")
+
+[node name="EnemyCritterUI" type="Node2D" parent="BattleMenu"]
+position = Vector2(0, 250)
+
+[node name="Enemy1" type="TextureButton" parent="BattleMenu/EnemyCritterUI" groups=["UINode"]]
+offset_left = -550.0
+offset_top = 200.0
+offset_right = -400.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("26_ma0ss")
+stretch_mode = 0
+script = ExtResource("27_udn4x")
+
+[node name="Enemy2" type="TextureButton" parent="BattleMenu/EnemyCritterUI" groups=["UINode"]]
+offset_left = -250.0
+offset_top = 200.0
+offset_right = -100.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("26_ma0ss")
+stretch_mode = 0
+script = ExtResource("27_udn4x")
+
+[node name="Enemy3" type="TextureButton" parent="BattleMenu/EnemyCritterUI" groups=["UINode"]]
+offset_left = 50.0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("26_ma0ss")
+stretch_mode = 0
+script = ExtResource("27_udn4x")
+
+[node name="Back" type="Button" parent="BattleMenu/EnemyCritterUI"]
+offset_left = 350.0
+offset_top = 200.0
+offset_right = 550.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("32_cl78f")
+
+[node name="PartyCritterMoveUI" type="Node2D" parent="BattleMenu"]
+position = Vector2(0, 250)
+script = ExtResource("33_0isi5")
+
+[node name="FireCritter" type="TextureButton" parent="BattleMenu/PartyCritterMoveUI"]
+offset_left = -550.0
+offset_top = 200.0
+offset_right = -400.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("46_b464c")
+enemyNum = 1
+
+[node name="GrassCritter" type="TextureButton" parent="BattleMenu/PartyCritterMoveUI"]
+offset_left = -250.0
+offset_top = 200.0
+offset_right = -100.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("46_b464c")
+enemyNum = 2
+
+[node name="WaterCritter" type="TextureButton" parent="BattleMenu/PartyCritterMoveUI"]
+offset_left = 50.0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 350.0
+focus_mode = 0
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("46_b464c")
+enemyNum = 3
+
+[node name="Back" type="Button" parent="BattleMenu/PartyCritterMoveUI"]
+offset_left = 350.0
+offset_top = 200.0
+offset_right = 550.0
+offset_bottom = 350.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+script = ExtResource("32_cl78f")
+
+[node name="Prompt" type="Label" parent="BattleMenu"]
+offset_left = -547.0
+offset_top = 82.0
+offset_right = 548.0
+offset_bottom = 137.0
+theme_override_font_sizes/font_size = 50
+text = "SELECT A CRITTER"
+horizontal_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="BattleMenu"]
+one_shot = true
+
+[node name="EnemyInfoUI" type="Node2D" parent="BattleMenu"]
+visible = false
+z_index = 5
+position = Vector2(0, -42)
+scale = Vector2(1.5, 1.5)
+script = ExtResource("73_w1js8")
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/EnemyInfoUI"]
+modulate = Color(0, 0, 0, 0.784314)
+position = Vector2(-1.90735e-06, 4.76837e-07)
+scale = Vector2(13.8164, 7.89063)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="InfoBG" type="Sprite2D" parent="BattleMenu/EnemyInfoUI"]
+modulate = Color(1, 1, 1, 0.784314)
+scale = Vector2(5, 3)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="CritterName" type="Label" parent="BattleMenu/EnemyInfoUI"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -300.0
+offset_top = -182.0
+offset_right = -17.0
+offset_bottom = -127.0
+theme_override_font_sizes/font_size = 40
+text = "CRITTER NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="EnemyHPBar" parent="BattleMenu/EnemyInfoUI" instance=ExtResource("14_5eib8")]
+position = Vector2(-164, -91.3333)
+scale = Vector2(0.9, 0.9)
+metadata/_edit_lock_ = true
+
+[node name="Passive" type="Node2D" parent="BattleMenu/EnemyInfoUI"]
+position = Vector2(-156.667, 112.667)
+scale = Vector2(0.75, 0.75)
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/EnemyInfoUI/Passive"]
+modulate = Color(0.597176, 0.597176, 0.597176, 1)
+scale = Vector2(2, 1.25)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="DescBG" type="Sprite2D" parent="BattleMenu/EnemyInfoUI/Passive"]
+modulate = Color(0.392157, 0.392157, 0.392157, 1)
+position = Vector2(0, 32)
+scale = Vector2(1.75, 0.65)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="TitleBG" type="Sprite2D" parent="BattleMenu/EnemyInfoUI/Passive"]
+modulate = Color(0.294118, 0.294118, 0.294118, 1)
+position = Vector2(0, -44)
+scale = Vector2(1.75, 0.45)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="BattleMenu/EnemyInfoUI/Passive"]
+offset_left = -128.0
+offset_top = -75.0
+offset_right = 128.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 25
+text = "PASSIVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="PassiveName" type="Label" parent="BattleMenu/EnemyInfoUI/Passive"]
+offset_left = -128.0
+offset_top = -46.0
+offset_right = 128.0
+offset_bottom = -11.0
+theme_override_font_sizes/font_size = 20
+text = "Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="PassiveDesc" type="Label" parent="BattleMenu/EnemyInfoUI/Passive"]
+z_index = 1
+offset_left = -108.0
+offset_top = -4.0
+offset_right = 110.0
+offset_bottom = 68.0
+theme_override_font_sizes/font_size = 15
+text = "Targets a singular critter gaining crit rate and crit damage"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Moves" type="Node2D" parent="BattleMenu/EnemyInfoUI"]
+position = Vector2(164, -88)
+scale = Vector2(1.1, 1.1)
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/EnemyInfoUI/Moves"]
+modulate = Color(0.597176, 0.597176, 0.597176, 1)
+scale = Vector2(2, 1.25)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="TitleBG" type="Sprite2D" parent="BattleMenu/EnemyInfoUI/Moves"]
+modulate = Color(0.294118, 0.294118, 0.294118, 1)
+position = Vector2(0, -57.4)
+scale = Vector2(1.75, 0.25)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="DescBG" type="Sprite2D" parent="BattleMenu/EnemyInfoUI/Moves"]
+modulate = Color(0.392157, 0.392157, 0.392157, 1)
+position = Vector2(0, 19.2)
+scale = Vector2(1.75, 0.8)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="BattleMenu/EnemyInfoUI/Moves"]
+offset_left = -128.0
+offset_top = -74.6667
+offset_right = 128.0
+offset_bottom = -39.6667
+theme_override_font_sizes/font_size = 25
+text = "MOVES"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Move1" type="Button" parent="BattleMenu/EnemyInfoUI/Moves"]
+offset_left = -106.667
+offset_top = -26.0606
+offset_right = -3.66666
+offset_bottom = 15.9394
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "MOVEMOVE MOVEMOVE"
+autowrap_mode = 2
+script = ExtResource("74_pmli3")
+
+[node name="Move2" type="Button" parent="BattleMenu/EnemyInfoUI/Moves"]
+offset_left = 4.60606
+offset_top = -26.0606
+offset_right = 107.606
+offset_bottom = 15.9394
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "MOVEMOVE MOVEMOVE"
+autowrap_mode = 2
+script = ExtResource("74_pmli3")
+
+[node name="Move3" type="Button" parent="BattleMenu/EnemyInfoUI/Moves"]
+offset_left = -106.667
+offset_top = 22.5758
+offset_right = -3.66666
+offset_bottom = 64.5758
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "MOVEMOVE MOVEMOVE"
+autowrap_mode = 2
+script = ExtResource("74_pmli3")
+
+[node name="Move4" type="Button" parent="BattleMenu/EnemyInfoUI/Moves"]
+offset_left = 4.60606
+offset_top = 22.5758
+offset_right = 107.606
+offset_bottom = 64.5758
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "MOVEMOVE MOVEMOVE"
+autowrap_mode = 2
+script = ExtResource("74_pmli3")
+
+[node name="MoveDesc" type="Node2D" parent="BattleMenu/EnemyInfoUI"]
+position = Vector2(164, 100.667)
+scale = Vector2(0.7, 0.7)
+script = ExtResource("75_wfdcw")
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/EnemyInfoUI/MoveDesc"]
+scale = Vector2(3, 1.5)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="DescBG" type="Sprite2D" parent="BattleMenu/EnemyInfoUI/MoveDesc"]
+modulate = Color(0.726732, 0.726732, 0.726732, 1)
+position = Vector2(0, 25)
+scale = Vector2(2.5, 1)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="MoveNameText" type="Label" parent="BattleMenu/EnemyInfoUI/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -192.0
+offset_top = -96.0
+offset_right = 192.0
+offset_bottom = -39.0
+theme_override_font_sizes/font_size = 32
+text = "MOVE NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="MoveDescText" type="Label" parent="BattleMenu/EnemyInfoUI/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -1.0
+offset_right = 160.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 20
+text = "Supports enemies depending on mode. Cycles through healing, defense up, attack up, and defense down."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="PowerText" type="Label" parent="BattleMenu/EnemyInfoUI/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -39.0
+offset_right = 160.0
+offset_bottom = -11.0
+theme_override_font_sizes/font_size = 25
+text = "Power: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Attack" type="Label" parent="BattleMenu/EnemyInfoUI"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -283.0
+offset_top = -15.3333
+offset_right = -167.0
+offset_bottom = 26.6667
+theme_override_font_sizes/font_size = 20
+text = "Attack: 000"
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Defense" type="Label" parent="BattleMenu/EnemyInfoUI"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -162.0
+offset_top = 12.0
+offset_right = -38.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 20
+text = "Defense: 000"
+horizontal_alignment = 2
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="CloseText" type="Label" parent="BattleMenu/EnemyInfoUI"]
+offset_left = -320.0
+offset_top = 206.667
+offset_right = 320.0
+offset_bottom = 251.667
+theme_override_font_sizes/font_size = 30
+text = "CLICK ANYWHERE TO CLOSE THE UI"
+horizontal_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="BattleMenu/EnemyInfoUI"]
+one_shot = true
+
+[node name="WaveIntermissionUI" type="Node2D" parent="BattleMenu"]
+modulate = Color(1, 1, 1, 0)
+z_index = 5
+script = ExtResource("35_kb4kb")
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI"]
+modulate = Color(0, 0, 0, 0.6)
+position = Vector2(-1.90735e-06, 4.76837e-07)
+scale = Vector2(13.8164, 7.89063)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="ShopUI" type="Node2D" parent="BattleMenu/WaveIntermissionUI"]
+position = Vector2(0, 800)
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI"]
+scale = Vector2(8, 8)
+texture = ExtResource("51_hpmw0")
+metadata/_edit_lock_ = true
+
+[node name="GoldText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -438.0
+offset_top = 241.0
+offset_right = -114.0
+offset_bottom = 310.0
+theme_override_font_sizes/font_size = 30
+text = "Gold: 0"
+vertical_alignment = 2
+autowrap_mode = 2
+script = ExtResource("36_50hwy")
+
+[node name="ArmourButton" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI"]
+offset_left = -350.0
+offset_top = -186.0
+offset_right = -150.0
+offset_bottom = -111.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "ARMOUR"
+autowrap_mode = 2
+script = ExtResource("37_t2x43")
+
+[node name="ItemButton" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI"]
+offset_left = -100.0
+offset_top = -186.0
+offset_right = 100.0
+offset_bottom = -111.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "ITEMS"
+autowrap_mode = 2
+script = ExtResource("38_0gm25")
+
+[node name="MoveButton" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI"]
+offset_left = 150.0
+offset_top = -186.0
+offset_right = 350.0
+offset_bottom = -111.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "MOVES"
+autowrap_mode = 2
+script = ExtResource("39_ol5mg")
+
+[node name="ArmourUI" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI"]
+position = Vector2(0, 44)
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI"]
+modulate = Color(0.597176, 0.597176, 0.597176, 1)
+position = Vector2(0, 32)
+scale = Vector2(5.469, 2.75)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Info" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI"]
+offset_left = -294.0
+offset_top = -137.0
+offset_right = 294.0
+offset_bottom = -64.0
+theme_override_font_sizes/font_size = 25
+text = "EQUIP THESE OUTSIDE OF BATTLE TO RAISE THE STAT OF A CRITTER!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Attack" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI"]
+position = Vector2(-225, 75)
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Attack"]
+modulate = Color(0.860369, 0.860369, 0.860369, 1)
+scale = Vector2(1.5, 1.90625)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Attack"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = -122.0
+offset_right = 96.0
+offset_bottom = -76.0
+theme_override_font_sizes/font_size = 32
+text = "ATTACK"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="QuantityText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Attack"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = 29.0
+offset_right = 96.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 26
+text = "You have: 000"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Icon" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Attack"]
+position = Vector2(0, -24)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Purchase" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Attack"]
+offset_left = -80.0
+offset_top = 70.0
+offset_right = 80.0
+offset_bottom = 110.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "100 G"
+script = ExtResource("40_rme4q")
+metadata/_edit_lock_ = true
+
+[node name="Defense" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI"]
+position = Vector2(0, 75)
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Defense"]
+modulate = Color(0.860369, 0.860369, 0.860369, 1)
+scale = Vector2(1.5, 1.90625)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Defense"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = -122.0
+offset_right = 96.0
+offset_bottom = -76.0
+theme_override_font_sizes/font_size = 32
+text = "DEFENSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="QuantityText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Defense"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = 29.0
+offset_right = 96.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 26
+text = "You have: 000"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Icon" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Defense"]
+position = Vector2(0, -24)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Purchase" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Defense"]
+offset_left = -80.0
+offset_top = 70.0
+offset_right = 80.0
+offset_bottom = 110.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "100 G"
+script = ExtResource("40_rme4q")
+metadata/_edit_lock_ = true
+
+[node name="HP" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI"]
+position = Vector2(225, 75)
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/HP"]
+modulate = Color(0.860369, 0.860369, 0.860369, 1)
+scale = Vector2(1.5, 1.90625)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/HP"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = -122.0
+offset_right = 96.0
+offset_bottom = -76.0
+theme_override_font_sizes/font_size = 32
+text = "HP"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="QuantityText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/HP"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = 29.0
+offset_right = 96.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 26
+text = "You have: 000"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Icon" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/HP"]
+position = Vector2(0, -24)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Purchase" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/HP"]
+offset_left = -80.0
+offset_top = 70.0
+offset_right = 80.0
+offset_bottom = 110.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "100 G"
+script = ExtResource("40_rme4q")
+metadata/_edit_lock_ = true
+
+[node name="ItemUI" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI"]
+visible = false
+position = Vector2(0, 44)
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI"]
+modulate = Color(0.597176, 0.597176, 0.597176, 1)
+position = Vector2(0, 32)
+scale = Vector2(5.469, 2.75)
+texture = ExtResource("15_ofo01")
+
+[node name="Info" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI"]
+offset_left = -294.0
+offset_top = -137.0
+offset_right = 294.0
+offset_bottom = -64.0
+theme_override_font_sizes/font_size = 25
+text = "USE THESE ITEMS TO HELP YOUR CRITTERS IN BATTLE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="XP" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI"]
+position = Vector2(-225, 75)
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/XP"]
+modulate = Color(0.860369, 0.860369, 0.860369, 1)
+scale = Vector2(1.5, 1.90625)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/XP"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = -122.0
+offset_right = 96.0
+offset_bottom = -76.0
+theme_override_font_sizes/font_size = 32
+text = "EXP"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="QuantityText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/XP"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = 29.0
+offset_right = 96.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 26
+text = "You have: 000"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Icon" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/XP"]
+position = Vector2(0, -24)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Purchase" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/XP"]
+offset_left = -80.0
+offset_top = 70.0
+offset_right = 80.0
+offset_bottom = 110.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "10 G"
+script = ExtResource("40_rme4q")
+cost = 10
+metadata/_edit_lock_ = true
+
+[node name="Heal" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI"]
+position = Vector2(0, 75)
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Heal"]
+modulate = Color(0.860369, 0.860369, 0.860369, 1)
+scale = Vector2(1.5, 1.90625)
+texture = ExtResource("15_ofo01")
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Heal"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = -122.0
+offset_right = 96.0
+offset_bottom = -76.0
+theme_override_font_sizes/font_size = 32
+text = "HEAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuantityText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Heal"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = 29.0
+offset_right = 96.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 26
+text = "You have: 000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Heal"]
+position = Vector2(0, -24)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_ofo01")
+
+[node name="Purchase" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Heal"]
+offset_left = -80.0
+offset_top = 70.0
+offset_right = 80.0
+offset_bottom = 110.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "25 G"
+script = ExtResource("40_rme4q")
+cost = 25
+
+[node name="Revive" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI"]
+position = Vector2(225, 75)
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Revive"]
+modulate = Color(0.860369, 0.860369, 0.860369, 1)
+scale = Vector2(1.5, 1.90625)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Revive"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = -122.0
+offset_right = 96.0
+offset_bottom = -76.0
+theme_override_font_sizes/font_size = 32
+text = "REVIVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="QuantityText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Revive"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -96.0
+offset_top = 29.0
+offset_right = 96.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 26
+text = "You have: 000"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Icon" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Revive"]
+position = Vector2(0, -24)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Purchase" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Revive"]
+offset_left = -80.0
+offset_top = 70.0
+offset_right = 80.0
+offset_bottom = 110.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "100 G"
+script = ExtResource("40_rme4q")
+metadata/_edit_lock_ = true
+
+[node name="MoveUI" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI"]
+visible = false
+position = Vector2(0, 44)
+script = ExtResource("41_vjwmx")
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI"]
+modulate = Color(0.597176, 0.597176, 0.597176, 1)
+position = Vector2(0, 32)
+scale = Vector2(5.469, 2.75)
+texture = ExtResource("15_ofo01")
+
+[node name="ShopMoves" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI"]
+position = Vector2(0, 32)
+
+[node name="Info" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves"]
+offset_left = -294.0
+offset_top = -169.0
+offset_right = 294.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 25
+text = "BUY MOVES FOR YOUR CRITTERS TO USE IN BATTLE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Move1" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves"]
+offset_left = -328.0
+offset_top = -78.0
+offset_right = -28.0
+offset_bottom = -33.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 25
+text = "MOVE"
+script = ExtResource("42_x1j8j")
+metadata/_edit_lock_ = true
+
+[node name="Move2" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves"]
+offset_left = -328.0
+offset_top = -15.0
+offset_right = -28.0
+offset_bottom = 30.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 25
+text = "MOVE"
+script = ExtResource("42_x1j8j")
+metadata/_edit_lock_ = true
+
+[node name="Move3" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves"]
+offset_left = -328.0
+offset_top = 49.0
+offset_right = -28.0
+offset_bottom = 94.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 25
+text = "MOVE"
+script = ExtResource("42_x1j8j")
+metadata/_edit_lock_ = true
+
+[node name="Reroll" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves"]
+offset_left = -328.0
+offset_top = 112.0
+offset_right = -28.0
+offset_bottom = 157.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 25
+text = "REROLL: 0000 G"
+script = ExtResource("43_kdu66")
+metadata/_edit_lock_ = true
+
+[node name="BuyMove" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves"]
+offset_left = -14.0
+offset_top = 112.0
+offset_right = 332.0
+offset_bottom = 157.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 25
+text = "SELECT MOVE"
+script = ExtResource("44_ivg13")
+metadata/_edit_lock_ = true
+
+[node name="MoveDesc" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves"]
+position = Vector2(159, 8)
+scale = Vector2(0.9, 0.9)
+script = ExtResource("45_143gf")
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/MoveDesc"]
+scale = Vector2(3, 1.5)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="DescBG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/MoveDesc"]
+modulate = Color(0.726732, 0.726732, 0.726732, 1)
+position = Vector2(0, 25)
+scale = Vector2(2.5, 1)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="MoveNameText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -192.0
+offset_top = -96.0
+offset_right = 192.0
+offset_bottom = -39.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="MoveDescText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -1.0
+offset_right = 160.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="PowerText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -39.0
+offset_right = 160.0
+offset_bottom = -11.0
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="ReplaceMove" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI"]
+visible = false
+script = ExtResource("46_8a5mj")
+
+[node name="Info" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove"]
+offset_left = -294.0
+offset_top = -137.0
+offset_right = 294.0
+offset_bottom = -64.0
+theme_override_font_sizes/font_size = 25
+text = "CHOOSE A MOVE TO REPLACE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="MoveDesc" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove"]
+position = Vector2(-160, 22)
+scale = Vector2(0.9, 0.9)
+script = ExtResource("47_0nqp4")
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/MoveDesc"]
+scale = Vector2(3, 1.5)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="DescBG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/MoveDesc"]
+modulate = Color(0.726732, 0.726732, 0.726732, 1)
+position = Vector2(0, 25)
+scale = Vector2(2.5, 1)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="MoveNameText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -192.0
+offset_top = -96.0
+offset_right = 192.0
+offset_bottom = -39.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="MoveDescText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -1.0
+offset_right = 160.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="PowerText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/MoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -39.0
+offset_right = 160.0
+offset_bottom = -11.0
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="BackButton" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove"]
+offset_left = -333.0
+offset_top = 125.0
+offset_right = 13.0
+offset_bottom = 181.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "BACK TO MOVES"
+script = ExtResource("48_oxh2d")
+metadata/_edit_lock_ = true
+
+[node name="Move1" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove"]
+offset_left = 34.0
+offset_top = -65.0
+offset_right = 337.0
+offset_bottom = -10.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "MOVE"
+autowrap_mode = 2
+script = ExtResource("49_8dxbk")
+moveNum = 1
+metadata/_edit_lock_ = true
+
+[node name="Move2" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove"]
+offset_left = 34.0
+offset_top = 126.0
+offset_right = 337.0
+offset_bottom = 181.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "MOVE"
+autowrap_mode = 2
+script = ExtResource("49_8dxbk")
+moveNum = 2
+metadata/_edit_lock_ = true
+
+[node name="Move3" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove"]
+offset_left = 34.0
+offset_top = 61.0
+offset_right = 337.0
+offset_bottom = 116.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "MOVE"
+autowrap_mode = 2
+script = ExtResource("49_8dxbk")
+moveNum = 3
+metadata/_edit_lock_ = true
+
+[node name="Move4" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove"]
+offset_left = 34.0
+offset_top = -1.0
+offset_right = 337.0
+offset_bottom = 54.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "MOVE"
+autowrap_mode = 2
+script = ExtResource("49_8dxbk")
+moveNum = 4
+metadata/_edit_lock_ = true
+
+[node name="ConfirmMove" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI"]
+visible = false
+script = ExtResource("46_8a5mj")
+
+[node name="Info" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove"]
+offset_left = -294.0
+offset_top = -137.0
+offset_right = 294.0
+offset_bottom = -64.0
+theme_override_font_sizes/font_size = 40
+text = "ARE YOU SURE YOU WANT TO BUY THIS MOVE?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="ReplacedMoveDesc" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove"]
+position = Vector2(-190, 46)
+scale = Vector2(0.7, 0.7)
+script = ExtResource("50_dc3wp")
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/ReplacedMoveDesc"]
+scale = Vector2(3, 1.5)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="DescBG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/ReplacedMoveDesc"]
+modulate = Color(0.726732, 0.726732, 0.726732, 1)
+position = Vector2(0, 25)
+scale = Vector2(2.5, 1)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="MoveNameText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/ReplacedMoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -192.0
+offset_top = -96.0
+offset_right = 192.0
+offset_bottom = -39.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="MoveDescText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/ReplacedMoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -1.0
+offset_right = 160.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="PowerText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/ReplacedMoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -39.0
+offset_right = 160.0
+offset_bottom = -11.0
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="BoughtMoveDesc" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove"]
+position = Vector2(190, 46)
+scale = Vector2(0.7, 0.7)
+script = ExtResource("50_dc3wp")
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/BoughtMoveDesc"]
+scale = Vector2(3, 1.5)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="DescBG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/BoughtMoveDesc"]
+modulate = Color(0.726732, 0.726732, 0.726732, 1)
+position = Vector2(0, 25)
+scale = Vector2(2.5, 1)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="MoveNameText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/BoughtMoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -192.0
+offset_top = -96.0
+offset_right = 192.0
+offset_bottom = -39.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="MoveDescText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/BoughtMoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -1.0
+offset_right = 160.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="PowerText" type="Label" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/BoughtMoveDesc"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -160.0
+offset_top = -39.0
+offset_right = 160.0
+offset_bottom = -11.0
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Arrow" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove"]
+position = Vector2(0, 46)
+scale = Vector2(0.695313, 0.695313)
+texture = ExtResource("4_hiip6")
+metadata/_edit_lock_ = true
+
+[node name="Yes" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove"]
+offset_left = -170.0
+offset_top = 128.0
+offset_right = -20.0
+offset_bottom = 188.0
+focus_mode = 0
+text = "YES
+(50 G)"
+script = ExtResource("51_0at3w")
+metadata/_edit_lock_ = true
+
+[node name="No" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove"]
+offset_left = 20.0
+offset_top = 128.0
+offset_right = 170.0
+offset_bottom = 188.0
+focus_mode = 0
+text = "NO"
+script = ExtResource("52_257wk")
+metadata/_edit_lock_ = true
+
+[node name="Back" type="Button" parent="BattleMenu/WaveIntermissionUI/ShopUI"]
+offset_left = 256.0
+offset_top = -311.0
+offset_right = 440.0
+offset_bottom = -221.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "BACK"
+script = ExtResource("53_8cqir")
+
+[node name="ItemUI" type="Node2D" parent="BattleMenu/WaveIntermissionUI"]
+position = Vector2(0, 800)
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ItemUI"]
+scale = Vector2(7, 5)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -412.0
+offset_top = -322.0
+offset_right = 413.0
+offset_bottom = -219.0
+theme_override_font_sizes/font_size = 75
+text = "ITEMS"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Select" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI"]
+script = ExtResource("54_vcybo")
+
+[node name="Armours" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select"]
+position = Vector2(0, -45)
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours"]
+modulate = Color(0.597176, 0.597176, 0.597176, 1)
+position = Vector2(0, -12)
+scale = Vector2(5.469, 1.5)
+texture = ExtResource("15_ofo01")
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -250.0
+offset_top = -172.0
+offset_right = 250.0
+offset_bottom = -103.0
+theme_override_font_sizes/font_size = 40
+text = "ARMOUR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Attack" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours"]
+position = Vector2(-200, 0)
+
+[node name="Button" type="TextureButton" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/Attack"]
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 94.0
+offset_bottom = 94.0
+scale = Vector2(0.75, 0.75)
+focus_mode = 0
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("55_ipe8w")
+
+[node name="Count" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/Attack/Button"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 151.0
+offset_bottom = 151.0
+theme_override_font_sizes/font_size = 60
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/Attack"]
+offset_left = -80.0
+offset_top = -97.0
+offset_right = 80.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 30
+text = "ATTACK"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Defense" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours"]
+
+[node name="Button" type="TextureButton" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/Defense"]
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 94.0
+offset_bottom = 94.0
+scale = Vector2(0.75, 0.75)
+focus_mode = 0
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("55_ipe8w")
+
+[node name="Count" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/Defense/Button"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 151.0
+offset_bottom = 151.0
+theme_override_font_sizes/font_size = 60
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/Defense"]
+offset_left = -80.0
+offset_top = -97.0
+offset_right = 80.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 30
+text = "DEFENSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HP" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours"]
+position = Vector2(200, 0)
+
+[node name="Button" type="TextureButton" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/HP"]
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 94.0
+offset_bottom = 94.0
+scale = Vector2(0.75, 0.75)
+focus_mode = 0
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("55_ipe8w")
+
+[node name="Count" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/HP/Button"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 151.0
+offset_bottom = 151.0
+theme_override_font_sizes/font_size = 60
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/HP"]
+offset_left = -80.0
+offset_top = -97.0
+offset_right = 80.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 30
+text = "HP"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Items" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select"]
+position = Vector2(0, 219)
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items"]
+modulate = Color(0.597176, 0.597176, 0.597176, 1)
+position = Vector2(0, -12)
+scale = Vector2(5.469, 1.5)
+texture = ExtResource("15_ofo01")
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -250.0
+offset_top = -172.0
+offset_right = 250.0
+offset_bottom = -103.0
+theme_override_font_sizes/font_size = 40
+text = "ITEMS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XP" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items"]
+position = Vector2(-200, 0)
+
+[node name="Button" type="TextureButton" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/XP"]
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 94.0
+offset_bottom = 94.0
+scale = Vector2(0.75, 0.75)
+focus_mode = 0
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("55_ipe8w")
+
+[node name="Count" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/XP/Button"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 151.0
+offset_bottom = 151.0
+theme_override_font_sizes/font_size = 60
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/XP"]
+offset_left = -80.0
+offset_top = -97.0
+offset_right = 80.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 30
+text = "EXP"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Heal" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items"]
+
+[node name="Button" type="TextureButton" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/Heal"]
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 94.0
+offset_bottom = 94.0
+scale = Vector2(0.75, 0.75)
+focus_mode = 0
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("55_ipe8w")
+
+[node name="Count" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/Heal/Button"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 151.0
+offset_bottom = 151.0
+theme_override_font_sizes/font_size = 60
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/Heal"]
+offset_left = -80.0
+offset_top = -97.0
+offset_right = 80.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 30
+text = "HEAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Revive" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items"]
+position = Vector2(200, 0)
+
+[node name="Button" type="TextureButton" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/Revive"]
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 94.0
+offset_bottom = 94.0
+scale = Vector2(0.75, 0.75)
+focus_mode = 0
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("55_ipe8w")
+
+[node name="Count" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/Revive/Button"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 151.0
+offset_bottom = 151.0
+theme_override_font_sizes/font_size = 60
+text = "000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/Revive"]
+offset_left = -80.0
+offset_top = -97.0
+offset_right = 80.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 30
+text = "REVIVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Use" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI"]
+visible = false
+script = ExtResource("56_e5aaq")
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -412.0
+offset_top = -232.0
+offset_right = 413.0
+offset_bottom = -129.0
+theme_override_font_sizes/font_size = 40
+text = "Who will use the item?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Quantity" type="Label" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -412.0
+offset_top = -174.0
+offset_right = 413.0
+offset_bottom = -71.0
+theme_override_font_sizes/font_size = 30
+text = "You have: 000"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use"]
+modulate = Color(0.597176, 0.597176, 0.597176, 1)
+position = Vector2(0, 57)
+scale = Vector2(5.469, 2.29688)
+texture = ExtResource("15_ofo01")
+
+[node name="BackButton" type="Button" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use"]
+offset_left = -350.0
+offset_top = 215.0
+offset_right = 350.0
+offset_bottom = 293.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "BACK TO ITEMS"
+script = ExtResource("57_fmbdk")
+
+[node name="FireCritter" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use"]
+position = Vector2(-225, -7)
+
+[node name="Button" type="TextureButton" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/FireCritter"]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 90.0
+offset_bottom = 90.0
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("58_u6qh2")
+
+[node name="PartyCritter" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/FireCritter/Button" instance=ExtResource("6_w3ocs")]
+position = Vector2(75, 74.9999)
+rotation = -3.14159
+scale = Vector2(3.125, -3.125)
+isUICritter = true
+
+[node name="Sprite2D" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/FireCritter"]
+position = Vector2(55, 55)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("59_asqmw")
+
+[node name="FireHP" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/FireCritter" instance=ExtResource("13_wfdcw")]
+position = Vector2(0, 122)
+
+[node name="GrassCritter" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use"]
+position = Vector2(0, -7)
+
+[node name="Button" type="TextureButton" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/GrassCritter"]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 90.0
+offset_bottom = 90.0
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("58_u6qh2")
+
+[node name="PartyCritter" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/GrassCritter/Button" instance=ExtResource("5_xlct6")]
+position = Vector2(75, 74.9999)
+rotation = 3.14159
+scale = Vector2(2.5, -2.5)
+isUICritter = true
+
+[node name="Sprite2D" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/GrassCritter"]
+position = Vector2(55, 55)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("59_asqmw")
+
+[node name="GrassHP" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/GrassCritter" instance=ExtResource("13_wfdcw")]
+position = Vector2(0, 122)
+
+[node name="WaterCritter" type="Node2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use"]
+position = Vector2(225, -7)
+
+[node name="Button" type="TextureButton" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/WaterCritter"]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 90.0
+offset_bottom = 90.0
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("15_ofo01")
+stretch_mode = 0
+script = ExtResource("58_u6qh2")
+
+[node name="PartyCritter" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/WaterCritter/Button" instance=ExtResource("7_udn4x")]
+position = Vector2(75, 75)
+rotation = 3.14159
+scale = Vector2(2.5, -2.5)
+isUICritter = true
+
+[node name="Sprite2D" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/WaterCritter"]
+position = Vector2(55, 55)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("59_asqmw")
+
+[node name="WaterHP" parent="BattleMenu/WaveIntermissionUI/ItemUI/Use/WaterCritter" instance=ExtResource("13_wfdcw")]
+position = Vector2(0, 122)
+
+[node name="Back" type="Button" parent="BattleMenu/WaveIntermissionUI/ItemUI"]
+offset_left = 256.0
+offset_top = -311.0
+offset_right = 440.0
+offset_bottom = -221.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "BACK"
+script = ExtResource("53_8cqir")
+
+[node name="InspectUI" type="Node2D" parent="BattleMenu/WaveIntermissionUI"]
+position = Vector2(0, 800)
+
+[node name="Back" type="Button" parent="BattleMenu/WaveIntermissionUI/InspectUI"]
+offset_left = 494.0
+offset_top = 274.0
+offset_right = 707.0
+offset_bottom = 382.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = "BACK"
+script = ExtResource("53_8cqir")
+
+[node name="MainMenu" type="Node2D" parent="BattleMenu/WaveIntermissionUI"]
+position = Vector2(0, 800)
+script = ExtResource("60_es7xy")
+metadata/_edit_lock_ = true
+
+[node name="BG" type="Sprite2D" parent="BattleMenu/WaveIntermissionUI/MainMenu"]
+scale = Vector2(7, 5)
+texture = ExtResource("15_ofo01")
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="BattleMenu/WaveIntermissionUI/MainMenu"]
+modulate = Color(0, 0, 0, 1)
+offset_left = -412.0
+offset_top = -280.0
+offset_right = 413.0
+offset_bottom = -111.0
+theme_override_font_sizes/font_size = 60
+text = "PREPARE FOR THE NEXT WAVE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Shop" type="Button" parent="BattleMenu/WaveIntermissionUI/MainMenu"]
+offset_left = -350.0
+offset_top = -62.0
+offset_right = -150.0
+offset_bottom = 63.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = "SHOP"
+script = ExtResource("61_7c0vn")
+metadata/_edit_lock_ = true
+
+[node name="Items" type="Button" parent="BattleMenu/WaveIntermissionUI/MainMenu"]
+offset_left = -100.0
+offset_top = -62.0
+offset_right = 100.0
+offset_bottom = 63.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = "ITEMS"
+script = ExtResource("62_qdqys")
+metadata/_edit_lock_ = true
+
+[node name="Inspect" type="Button" parent="BattleMenu/WaveIntermissionUI/MainMenu"]
+offset_left = 150.0
+offset_top = -62.0
+offset_right = 350.0
+offset_bottom = 63.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "INSPECT NEXT WAVE"
+autowrap_mode = 2
+script = ExtResource("63_fbwgh")
+metadata/_edit_lock_ = true
+
+[node name="NextWave" type="Button" parent="BattleMenu/WaveIntermissionUI/MainMenu"]
+offset_left = -350.0
+offset_top = 116.0
+offset_right = 350.0
+offset_bottom = 241.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = "MAIN MENU"
+script = ExtResource("84_yaauq")
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="BattleMenu/WaveIntermissionUI"]
+one_shot = true
+
+[node name="PartyMoves" type="Node2D" parent="BattleMenu"]
+script = ExtResource("65_l6ifc")
+
+[node name="SwordBroken" type="Sprite2D" parent="."]
+visible = false
+rotation = 0.610865
+texture = ExtResource("25_j8v3e")
+
+[node name="EnemyIndexPointer" type="Node2D" parent="."]
+visible = false
+
+[node name="Pointer7" type="Sprite2D" parent="EnemyIndexPointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(271, -296)
+rotation = -3.14159
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer8" type="Sprite2D" parent="EnemyIndexPointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(275, -146)
+rotation = -3.14159
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer9" type="Sprite2D" parent="EnemyIndexPointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(274, 3)
+rotation = -3.14159
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="ItemPointer" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_hpmw0")
+position = Vector2(-149, 150)
+rotation = -1.57079
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="TextBox" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(4, 236)
+scale = Vector2(14.1562, 6.68945)
+texture = ExtResource("15_ma0ss")
+
+[node name="Node2D" parent="." instance=ExtResource("86_yaauq")]
+visible = false
+z_index = -3
+position = Vector2(-294, -491)
+
+[node name="TypePointer" type="Node2D" parent="."]
+
+[node name="Pointer7" type="Sprite2D" parent="TypePointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-211, -332)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer8" type="Sprite2D" parent="TypePointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-209, -28)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer9" type="Sprite2D" parent="TypePointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(-209, -175)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer10" type="Sprite2D" parent="TypePointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(164, -348)
+rotation = 3.14159
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer11" type="Sprite2D" parent="TypePointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(166, -44)
+rotation = 3.14159
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer12" type="Sprite2D" parent="TypePointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(166, -191)
+rotation = 3.14159
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="classpointer" type="Node2D" parent="."]
+
+[node name="Pointer7" type="Sprite2D" parent="classpointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(354, -343)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer8" type="Sprite2D" parent="classpointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(353, -47)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Pointer9" type="Sprite2D" parent="classpointer"]
+material = SubResource("ShaderMaterial_l4tcc")
+position = Vector2(353, -197)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_hiip6")
+flip_h = true
+
+[node name="Classes" type="Node2D" parent="."]
+position = Vector2(0, 47)
+scale = Vector2(1.64, 1.64)
+
+[node name="Attack" type="Sprite2D" parent="Classes"]
+position = Vector2(150, -100)
+texture = ExtResource("87_hpmw0")
+
+[node name="Support" type="Sprite2D" parent="Classes"]
+position = Vector2(0, -100)
+texture = ExtResource("88_arqee")
+
+[node name="Defense" type="Sprite2D" parent="Classes"]
+position = Vector2(-150, -100)
+texture = ExtResource("89_x0eg5")
+
+[node name="Label" type="Label" parent="Classes"]
+offset_left = -189.0
+offset_top = -154.0
+offset_right = -107.0
+offset_bottom = -107.0
+text = "TANK"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Classes"]
+offset_left = -42.0
+offset_top = -154.0
+offset_right = 40.0
+offset_bottom = -107.0
+text = "HEAL"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Classes"]
+offset_left = 114.0
+offset_top = -154.0
+offset_right = 196.0
+offset_bottom = -107.0
+text = "ATTACK"
+horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="BattleMenu/PartyCritterUI/FireCritter" to="BattleMenu/PartyCritterUI/FireCritter" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/PartyCritterUI/FireCritter" to="BattleMenu/PartyCritterUI/FireCritter" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/PartyCritterUI/GrassCritter" to="BattleMenu/PartyCritterUI/GrassCritter" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/PartyCritterUI/GrassCritter" to="BattleMenu/PartyCritterUI/GrassCritter" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/PartyCritterUI/WaterCritter" to="BattleMenu/PartyCritterUI/WaterCritter" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/PartyCritterUI/WaterCritter" to="BattleMenu/PartyCritterUI/WaterCritter" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ActionUI/Moves" to="BattleMenu/ActionUI/Moves" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ActionUI/Moves" to="BattleMenu/PartyCritterMoveUI/Back" method="_on_moves_pressed"]
+[connection signal="pressed" from="BattleMenu/ActionUI/Items" to="BattleMenu/ActionUI/Items" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ActionUI/Items" to="BattleMenu/PartyCritterMoveUI/Back" method="_on_items_pressed"]
+[connection signal="pressed" from="BattleMenu/ActionUI/Skip" to="BattleMenu/ActionUI/Skip" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ActionUI/Back" to="BattleMenu/ActionUI/Back" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/MoveUI/Move1" to="BattleMenu/MoveUI/Move1" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/MoveUI/Move1" to="BattleMenu/MoveUI/Move1" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/MoveUI/Move2" to="BattleMenu/MoveUI/Move2" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/MoveUI/Move2" to="BattleMenu/MoveUI/Move2" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/MoveUI/Move3" to="BattleMenu/MoveUI/Move3" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/MoveUI/Move3" to="BattleMenu/MoveUI/Move3" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/MoveUI/Move4" to="BattleMenu/MoveUI/Move4" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/MoveUI/Move4" to="BattleMenu/MoveUI/Move4" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/MoveUI/Back" to="BattleMenu/MoveUI/Back" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ItemUI/XP" to="BattleMenu/ItemUI/XP" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ItemUI/Heal" to="BattleMenu/ItemUI/Heal" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ItemUI/Revive" to="BattleMenu/ItemUI/Revive" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/ItemUI/Back" to="BattleMenu/ItemUI/Back" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/EnemyCritterUI/Enemy1" to="BattleMenu/EnemyCritterUI/Enemy1" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/EnemyCritterUI/Enemy1" to="BattleMenu/EnemyCritterUI/Enemy1" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/EnemyCritterUI/Enemy2" to="BattleMenu/EnemyCritterUI/Enemy2" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/EnemyCritterUI/Enemy2" to="BattleMenu/EnemyCritterUI/Enemy2" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/EnemyCritterUI/Enemy3" to="BattleMenu/EnemyCritterUI/Enemy3" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/EnemyCritterUI/Enemy3" to="BattleMenu/EnemyCritterUI/Enemy3" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/EnemyCritterUI/Back" to="BattleMenu/EnemyCritterUI/Back" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/PartyCritterMoveUI/FireCritter" to="BattleMenu/PartyCritterMoveUI/FireCritter" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/PartyCritterMoveUI/FireCritter" to="BattleMenu/PartyCritterMoveUI/FireCritter" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/PartyCritterMoveUI/GrassCritter" to="BattleMenu/PartyCritterMoveUI/GrassCritter" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/PartyCritterMoveUI/GrassCritter" to="BattleMenu/PartyCritterMoveUI/GrassCritter" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/PartyCritterMoveUI/WaterCritter" to="BattleMenu/PartyCritterMoveUI/WaterCritter" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/PartyCritterMoveUI/WaterCritter" to="BattleMenu/PartyCritterMoveUI/WaterCritter" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/PartyCritterMoveUI/Back" to="BattleMenu/PartyCritterMoveUI/Back" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/EnemyInfoUI/Moves/Move1" to="BattleMenu/EnemyInfoUI/Moves/Move1" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="BattleMenu/EnemyInfoUI/Moves/Move2" to="BattleMenu/EnemyInfoUI/Moves/Move2" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="BattleMenu/EnemyInfoUI/Moves/Move3" to="BattleMenu/EnemyInfoUI/Moves/Move3" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="BattleMenu/EnemyInfoUI/Moves/Move4" to="BattleMenu/EnemyInfoUI/Moves/Move4" method="_on_mouse_entered"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/ArmourButton" to="BattleMenu/WaveIntermissionUI/ShopUI/ArmourButton" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/ItemButton" to="BattleMenu/WaveIntermissionUI/ShopUI/ItemButton" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveButton" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveButton" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Attack/Purchase" to="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Attack/Purchase" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Defense/Purchase" to="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Defense/Purchase" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/HP/Purchase" to="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/HP/Purchase" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/XP/Purchase" to="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/XP/Purchase" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Heal/Purchase" to="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Heal/Purchase" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Revive/Purchase" to="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Revive/Purchase" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/Move1" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/Move1" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/Move2" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/Move2" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/Move3" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/Move3" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/Reroll" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/Reroll" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/BuyMove" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/BuyMove" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/BackButton" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/BackButton" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move1" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move1" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move1" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move1" method="_on_mouse_exited"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move1" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move1" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move2" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move2" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move2" method="_on_mouse_exited"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move2" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move2" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move3" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move3" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move3" method="_on_mouse_exited"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move3" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move3" method="_on_pressed"]
+[connection signal="mouse_entered" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move4" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move4" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move4" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move4" method="_on_mouse_exited"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move4" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ReplaceMove/Move4" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/Yes" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/Yes" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/No" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ConfirmMove/No" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ShopUI/Back" to="BattleMenu/WaveIntermissionUI/ShopUI/Back" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/Attack/Button" to="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/Attack/Button" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/Defense/Button" to="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/Defense/Button" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/HP/Button" to="BattleMenu/WaveIntermissionUI/ItemUI/Select/Armours/HP/Button" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/XP/Button" to="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/XP/Button" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/Heal/Button" to="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/Heal/Button" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/Revive/Button" to="BattleMenu/WaveIntermissionUI/ItemUI/Select/Items/Revive/Button" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Use/BackButton" to="BattleMenu/WaveIntermissionUI/ItemUI/Use/BackButton" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Use/FireCritter/Button" to="BattleMenu/WaveIntermissionUI/ItemUI/Use/FireCritter/Button" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Use/GrassCritter/Button" to="BattleMenu/WaveIntermissionUI/ItemUI/Use/GrassCritter/Button" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Use/WaterCritter/Button" to="BattleMenu/WaveIntermissionUI/ItemUI/Use/WaterCritter/Button" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/ItemUI/Back" to="BattleMenu/WaveIntermissionUI/ItemUI/Back" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/InspectUI/Back" to="BattleMenu/WaveIntermissionUI/InspectUI/Back" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/Shop" to="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Attack/Purchase" method="_on_shop_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/Shop" to="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/Defense/Purchase" method="_on_shop_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/Shop" to="BattleMenu/WaveIntermissionUI/ShopUI/ArmourUI/HP/Purchase" method="_on_shop_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/Shop" to="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/XP/Purchase" method="_on_shop_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/Shop" to="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Heal/Purchase" method="_on_shop_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/Shop" to="BattleMenu/WaveIntermissionUI/ShopUI/ItemUI/Revive/Purchase" method="_on_shop_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/Shop" to="BattleMenu/WaveIntermissionUI/ShopUI/MoveUI/ShopMoves/Reroll" method="_on_shop_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/Shop" to="BattleMenu/WaveIntermissionUI/MainMenu/Shop" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/Items" to="BattleMenu/WaveIntermissionUI/MainMenu/Items" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/Inspect" to="BattleMenu/WaveIntermissionUI/MainMenu/Inspect" method="_on_pressed"]
+[connection signal="pressed" from="BattleMenu/WaveIntermissionUI/MainMenu/NextWave" to="BattleMenu/WaveIntermissionUI/MainMenu/NextWave" method="_on_pressed"]

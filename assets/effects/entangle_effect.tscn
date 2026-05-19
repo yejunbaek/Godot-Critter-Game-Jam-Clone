@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://58sav12ee1om"]
+
+[ext_resource type="Texture2D" uid="uid://o45ogn4ay2fv" path="res://Sprites/icons/VINE.png" id="1_ihvew"]
+[ext_resource type="Script" uid="uid://hd30o0qjq8ec" path="res://Scripts/effects/entangle_effect.gd" id="1_jqrem"]
+[ext_resource type="Shader" uid="uid://cbjknhdjubcpo" path="res://Scripts/Shader/colour_tint.gdshader" id="2_jqrem"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ihvew"]
+shader = ExtResource("2_jqrem")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 0.5
+shader_parameter/fade = 1.0
+
+[node name="entangleEffect" type="Node2D"]
+script = ExtResource("1_jqrem")
+
+[node name="Off" type="Sprite2D" parent="."]
+z_index = 1
+material = SubResource("ShaderMaterial_ihvew")
+position = Vector2(0, -6)
+texture = ExtResource("1_ihvew")
+
+[node name="On" type="Sprite2D" parent="."]
+visible = false
+z_index = 1
+position = Vector2(0, -6)
+texture = ExtResource("1_ihvew")
+
+[node name="Label" type="Label" parent="."]
+z_index = 1
+offset_left = 15.0
+offset_top = -27.0
+offset_right = 64.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1

@@ -1,0 +1,103 @@
+[gd_scene load_steps=6 format=3 uid="uid://c3sp7aj2j831g"]
+
+[ext_resource type="Script" uid="uid://dfbccmebc8i05" path="res://Scripts/action_command_sprite.gd" id="1_5m7jl"]
+[ext_resource type="Texture2D" uid="uid://cketki2o78c14" path="res://Sprites/128Square.png" id="1_bxk5o"]
+
+[sub_resource type="Animation" id="Animation_5m7jl"]
+resource_name = "actionCommandTutorial"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bar2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-442, 0), Vector2(230, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bar2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_u6fk5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bar2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(230, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bar2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wlih0"]
+_data = {
+&"RESET": SubResource("Animation_u6fk5"),
+&"actionCommandTutorial": SubResource("Animation_5m7jl")
+}
+
+[node name="actionCommandSprite" type="Node2D"]
+script = ExtResource("1_5m7jl")
+
+[node name="128Square2" type="Sprite2D" parent="."]
+scale = Vector2(7.2, 0.7)
+texture = ExtResource("1_bxk5o")
+
+[node name="BarBG" type="Sprite2D" parent="."]
+modulate = Color(0.462291, 0.462291, 0.462291, 1)
+scale = Vector2(7, 0.5)
+texture = ExtResource("1_bxk5o")
+
+[node name="Area" type="Sprite2D" parent="."]
+modulate = Color(0, 1, 0.443137, 1)
+position = Vector2(239, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_bxk5o")
+
+[node name="Bar2" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(230, 0)
+scale = Vector2(0.1, 0.5)
+texture = ExtResource("1_bxk5o")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_wlih0")
+}
+
+[node name="Label" type="Label" parent="."]
+offset_left = -441.0
+offset_top = -93.0
+offset_right = 453.0
+offset_bottom = -51.0
+theme_override_font_sizes/font_size = 30
+text = "THIS IS AN EXAMPLE ON HOW TO USE THE ACTION COMMAND"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true

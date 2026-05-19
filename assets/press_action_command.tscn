@@ -1,0 +1,64 @@
+[gd_scene load_steps=5 format=3 uid="uid://coxtqet088r"]
+
+[ext_resource type="Script" uid="uid://bu8gnvp4r8np0" path="res://Scripts/press_action_command.gd" id="1_qd2md"]
+[ext_resource type="Texture2D" uid="uid://cketki2o78c14" path="res://Sprites/128Square.png" id="1_rv4dg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rv4dg"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qd2md"]
+size = Vector2(14, 64)
+
+[node name="PressActionCommand" type="Node2D"]
+script = ExtResource("1_qd2md")
+
+[node name="128Square2" type="Sprite2D" parent="."]
+scale = Vector2(7.2, 0.7)
+texture = ExtResource("1_rv4dg")
+
+[node name="BarBG" type="Sprite2D" parent="."]
+modulate = Color(0.462291, 0.462291, 0.462291, 1)
+scale = Vector2(7, 0.5)
+texture = ExtResource("1_rv4dg")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -414.0
+offset_top = -93.0
+offset_right = 415.0
+offset_bottom = -51.0
+theme_override_font_sizes/font_size = 30
+text = "CLICK WHEN THE MOVING BAR ENTERS THE GREEN ZONE!"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CritZone" type="Area2D" parent="." groups=["CritZone"]]
+
+[node name="Area" type="Sprite2D" parent="CritZone"]
+modulate = Color(0, 1, 0.443137, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_rv4dg")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CritZone"]
+visible = false
+shape = SubResource("RectangleShape2D_rv4dg")
+metadata/_edit_lock_ = true
+
+[node name="Bar" type="Area2D" parent="." groups=["CritBar"]]
+position = Vector2(-442, 0)
+
+[node name="Bar" type="Sprite2D" parent="Bar"]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(0.1, 0.5)
+texture = ExtResource("1_rv4dg")
+metadata/_edit_lock_ = true
+
+[node name="Hitbox" type="CollisionShape2D" parent="Bar"]
+visible = false
+shape = SubResource("RectangleShape2D_qd2md")
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="area_entered" from="CritZone" to="." method="_on_crit_zone_area_entered"]
+[connection signal="area_exited" from="CritZone" to="." method="_on_crit_zone_area_exited"]

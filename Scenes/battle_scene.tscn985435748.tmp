@@ -1,0 +1,82 @@
+[gd_scene load_steps=8 format=3 uid="uid://byp658fhnnq0b"]
+
+[ext_resource type="PackedScene" uid="uid://dmmobc6c4qu24" path="res://assets/party_critter.tscn" id="1_idkgt"]
+[ext_resource type="Script" uid="uid://dn6f8rkpcqb08" path="res://Scripts/Battle.gd" id="2_3gnqe"]
+[ext_resource type="PackedScene" uid="uid://cyjb3465jqfu" path="res://assets/enemy_critter.tscn" id="2_kinr6"]
+[ext_resource type="Texture2D" uid="uid://cketki2o78c14" path="res://Sprites/128Square.png" id="3_8qdv8"]
+[ext_resource type="PackedScene" uid="uid://bc01dvli3p51v" path="res://assets/hp_bar.tscn" id="3_rca61"]
+[ext_resource type="PackedScene" uid="uid://b5exa0mbewlcd" path="res://Enemy/Blazetail.tscn" id="4_20f6w"]
+[ext_resource type="PackedScene" uid="uid://bhdmxhdtj180d" path="res://Enemy/Ignarak.tscn" id="5_w4764"]
+
+[node name="BattleScene" type="Node2D"]
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.8, 0.8)
+metadata/_edit_lock_ = true
+
+[node name="Party" type="Node2D" parent="."]
+position = Vector2(-400, -151)
+
+[node name="FireCritter" parent="Party" instance=ExtResource("1_idkgt")]
+position = Vector2(0, -125)
+hp = 45
+maxHP = 45
+defense = 10
+speed = 72
+
+[node name="GrassCritter" parent="Party" instance=ExtResource("1_idkgt")]
+hp = 55
+maxHP = 55
+defense = 30
+speed = 55
+
+[node name="WaterCritter" parent="Party" instance=ExtResource("1_idkgt")]
+position = Vector2(0, 125)
+hp = 50
+maxHP = 50
+defense = 10
+speed = 68
+
+[node name="Enemies" type="Node2D" parent="."]
+position = Vector2(400, -170)
+script = ExtResource("2_3gnqe")
+
+[node name="EnemyCritter" parent="Enemies" instance=ExtResource("2_kinr6")]
+position = Vector2(0, -125)
+
+[node name="EnemyCritter2" parent="Enemies" instance=ExtResource("2_kinr6")]
+
+[node name="EnemyCritter3" parent="Enemies" instance=ExtResource("2_kinr6")]
+position = Vector2(0, 125)
+
+[node name="Enemy" parent="Enemies" instance=ExtResource("4_20f6w")]
+position = Vector2(0, -118)
+scale = Vector2(4.92, 4.92)
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("5_w4764")]
+position = Vector2(2, 4)
+scale = Vector2(4.52, 4.52)
+
+[node name="MenuBG" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 0.12549)
+position = Vector2(50, 268)
+scale = Vector2(14.1531, 3.06359)
+texture = ExtResource("3_8qdv8")
+metadata/_edit_lock_ = true
+
+[node name="PartyHP" type="Node2D" parent="."]
+position = Vector2(14, 136)
+
+[node name="HPBar" parent="PartyHP" instance=ExtResource("3_rca61")]
+position = Vector2(-400, 0)
+scale = Vector2(1, 1)
+
+[node name="HPBar2" parent="PartyHP" instance=ExtResource("3_rca61")]
+scale = Vector2(1, 1)
+
+[node name="HPBar3" parent="PartyHP" instance=ExtResource("3_rca61")]
+position = Vector2(400, 0)
+scale = Vector2(1, 1)
+
+[node name="Actions" type="Node2D" parent="."]

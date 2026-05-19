@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://dfd6dr3ay6kc"]
+
+[ext_resource type="Shader" uid="uid://cbjknhdjubcpo" path="res://Scripts/Shader/colour_tint.gdshader" id="1_og8hx"]
+[ext_resource type="Script" uid="uid://2rux15i5jona" path="res://Scripts/effects/soak_effect.gd" id="1_wmlxn"]
+[ext_resource type="Texture2D" uid="uid://b047idrh7y3gi" path="res://Sprites/icons/WATERDROP.png" id="2_wmlxn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wmlxn"]
+shader = ExtResource("1_og8hx")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 0.5
+shader_parameter/fade = 1.0
+
+[node name="soakEffect" type="Node2D"]
+script = ExtResource("1_wmlxn")
+
+[node name="Off" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_wmlxn")
+position = Vector2(0, 3)
+texture = ExtResource("2_wmlxn")
+
+[node name="On" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, 3)
+texture = ExtResource("2_wmlxn")
+
+[node name="Label" type="Label" parent="."]
+z_index = 1
+offset_left = 8.0
+offset_top = -27.0
+offset_right = 57.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1

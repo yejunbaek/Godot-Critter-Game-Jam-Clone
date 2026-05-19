@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://c3d82gplw850m"]
+
+[ext_resource type="Shader" uid="uid://cbjknhdjubcpo" path="res://Scripts/Shader/colour_tint.gdshader" id="1_ry8sa"]
+[ext_resource type="Script" uid="uid://dxynwe11fib27" path="res://Scripts/effects/attack_effect.gd" id="1_xktei"]
+[ext_resource type="Texture2D" uid="uid://d4igju8bo1upq" path="res://Sprites/icons/SWORD.png" id="3_r6wpo"]
+[ext_resource type="Texture2D" uid="uid://0xhtwhs3e2lu" path="res://Sprites/icons/SWORD BROKEN (1).png" id="4_ry8sa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wm1ap"]
+shader = ExtResource("1_ry8sa")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/tint_factor = 0.5
+shader_parameter/fade = 1.0
+
+[node name="attackEffect" type="Node2D"]
+script = ExtResource("1_xktei")
+
+[node name="SwordOff" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_wm1ap")
+rotation = 0.610865
+texture = ExtResource("3_r6wpo")
+
+[node name="SwordOn" type="Sprite2D" parent="."]
+visible = false
+rotation = 0.610865
+texture = ExtResource("3_r6wpo")
+
+[node name="SwordBroken" type="Sprite2D" parent="."]
+visible = false
+rotation = 0.610865
+texture = ExtResource("4_ry8sa")
+
+[node name="Label" type="Label" parent="."]
+z_index = 1
+offset_left = 10.0
+offset_top = -27.0
+offset_right = 59.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
